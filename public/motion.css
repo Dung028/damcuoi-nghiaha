@@ -1,0 +1,60 @@
+.rim{position:absolute;inset:clamp(12px,2vw,32px);border:1px solid #e2c38277;outline:1px solid #dec18040;outline-offset:5px;border-radius:32px 3px;pointer-events:none}
+@keyframes rise{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
+@keyframes sway{to{rotate:3deg}}
+#dust{position:fixed;inset:0;z-index:14;pointer-events:none;overflow:hidden}
+#dust i{position:absolute;top:-5%;width:4px;height:4px;border-radius:50%;background:#ecc27b;box-shadow:0 0 7px #ffd07c;animation:float 10s linear infinite}
+#dust i.petal{width:12px;height:8px;background:linear-gradient(140deg,#fffdf0,#d9b577);border-radius:90% 8% 80% 8%;box-shadow:0 1px 2px #5b421326}
+@keyframes float{0%{transform:translateY(-8vh);opacity:0}12%,71%{opacity:.8}50%{transform:translate(6vw,54vh) rotate(290deg) rotateX(170deg)}100%{transform:translate(-2vw,115vh) rotate(530deg) rotateX(420deg);opacity:0}}
+#progress{position:fixed;inset:0 0 auto;height:3px;background:#bc9752;transform-origin:left;transform:scaleX(0);z-index:7}
+#pause{position:fixed;right:14px;bottom:18px;z-index:8;border-radius:50%;width:42px;height:42px;background:#233f32ed;color:#ffe2a6;border:1px solid #d6b373;box-shadow:0 4px 14px #10271d33}
+.hold *,body:has(dialog[open]) #dust i{animation-play-state:paused!important}
+#le{position:relative}.rings{width:94px;color:#dec58b;margin:0 auto 24px}.rings svg{display:block;stroke-dasharray:210;stroke-dashoffset:210;transition:stroke-dashoffset 2.2s}.seen svg{stroke-dashoffset:0}
+.reveal{opacity:0;translate:0 36px;transition:opacity .95s,translate 1s cubic-bezier(.19,1,.22,1);transition-delay:var(--delay,0s)}
+.reveal.seen{opacity:1;translate:0 0}
+.orchid,.sprig{animation:sway 5s ease-in-out infinite alternate;transform-origin:bottom center}
+#clock b{font-variant-numeric:lining-nums}
+#clock .flip{animation:flip .5s ease-out}
+@keyframes flip{from{opacity:.35;transform:perspective(180px) rotateX(-75deg)}}
+#trai,#gai{animation:rise .6s both}
+#album{background:radial-gradient(ellipse at top,#40573e,#142e25 80%);color:var(--paper);padding-inline:0}
+#album h2{padding-inline:6%}
+#album .label{color:#edd196}
+#album .btn{background:transparent;border-color:#a79161}
+#grid:not(.all){height:clamp(355px,48vw,620px);display:block;position:relative;perspective:1400px;touch-action:pan-y;user-select:none;cursor:grab;margin:36px auto 12px}
+#grid:not(.all) button{display:block;position:absolute;inset:3% auto auto 50%;width:auto;height:91%;aspect-ratio:2/3;min-width:0;transform:translateX(calc(-50% + var(--x)*88%)) translateZ(var(--z)) rotateY(var(--yaw)) rotate(var(--rot));transition:transform .7s cubic-bezier(.22,.74,.22,1),opacity .6s;box-shadow:0 24px 32px #06100f66;background:#fff8e9;padding:8px 8px 22px;opacity:var(--alpha)}
+#grid:not(.all) img{object-fit:contain;height:100%;width:100%;pointer-events:none}
+#grid.all{padding-inline:5%}
+.filmbar{display:flex;align-items:center;justify-content:center;gap:25px;margin:15px 0 26px;font:22px var(--serif);letter-spacing:.12em}
+.filmbar button{font:22px/43px Georgia;width:45px;border:1px solid #ebd0a97a;border-radius:50%;color:#edd196}
+.filmbar button:hover{background:#fff2}
+#frame{min-width:100px}
+#full{animation:rise .45s}
+#status:not(:empty){animation:rise .7s}
+@media(max-width:700px){#grid:not(.all){height:min(104vw,480px)}
+}
+
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;translate:none}#dust{display:none}}
+
+
+
+#grid:not(.all) button{filter:brightness(var(--alpha));opacity:1}
+#grid:not(.all) button[inert]{visibility:hidden;opacity:0}
+#grid.all button{z-index:auto!important}
+#grid{isolation:isolate}
+
+
+
+@supports (animation-timeline: scroll()) {
+ #progress{animation:reading-progress linear both;animation-timeline:scroll(root)}
+ @keyframes reading-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@supports (animation-timeline: view()) {
+ @media(prefers-reduced-motion:no-preference){
+  body:not(.hold) :is(.print,.kiss,footer img,#loi-moi .duyen){
+   animation:gentle-drift linear both;
+   animation-timeline:view();
+  }
+  @keyframes gentle-drift{from{transform:translateY(13px) rotate(var(--tilt,0deg))}to{transform:translateY(-13px) rotate(var(--tilt,0deg))}}
+  .print{--tilt:-4deg}
+ }
+}

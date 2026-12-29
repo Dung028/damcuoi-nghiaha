@@ -1,0 +1,158 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuấn Nghĩa &amp; Ngọc Hà · 17.01.2027</title>
+<meta name="theme-color" content="#183c30"><link rel="icon" href="img/flower.webp">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=4"><script defer src="app.js?v=15"></script>
+<link rel="stylesheet" href="motion.css?v=5"><link rel="stylesheet" href="sen.css?v=20"><script defer src="motion.js?v=9"></script>
+<link rel="stylesheet" href="invitation.css?v=9"><script defer src="invitation.js?v=12"></script></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goldInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .6  0 0 0 0 .39  0 0 0 0 .12  -1 0 0 1 0"/></filter></defs></svg>
+<section hidden id="welcome-card" role="dialog" aria-modal="true" aria-label="Thiệp cưới Tuấn Nghĩa và Ngọc Hà">
+<div class="silk"></div>
+<div class="lotus-rain" aria-hidden="true"></div>
+<div class="paper-stage">
+<div class="iv-page iv-front">
+<img class="iv-photo" src="img/AIMGL8244.webp" alt="Tuấn Nghĩa và Ngọc Hà trong trang phục cưới" fetchpriority="high">
+<img class="iv-garland" src="img/sen-ba-bong.webp" alt="">
+<div class="iv-caption">
+<div class="iv-kicker">Lễ thành hôn</div>
+<div class="iv-script">Nghĩa <i>&amp;</i> Hà</div>
+<div class="iv-rule">17 · 01 · 2027</div>
+<small>Trân trọng kính mời</small>
+<div id="to-guest"></div>
+</div>
+
+</div>
+</div>
+<button id="open-invite" type="button"><span>Mở thiệp</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+</section>
+<div id="dust" aria-hidden="true"></div>
+<div id="progress"></div>
+<button id="pause" hidden aria-label="Tạm dừng chuyển động">Ⅱ</button>
+<audio id="waltz" src="giao-huong-13s.mp3" loop preload="auto"></audio>
+<div id="reader" hidden>
+<button id="sound-toggle" type="button" aria-label="Bật nhạc" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 5v11a3.7 3 0 1 0 2 2.7V9l9-2v7a3.7 3 0 1 0 2 2.7V2Z"/><path class="slash" d="M2 2L22 22" stroke="currentColor" stroke-width="2"/></svg></button>
+<button id="reading-toggle" type="button">Tự cuộn</button>
+</div>
+<main>
+<section id="dau">
+<div class="rim"></div>
+<nav><a href="#lich">Lịch cưới</a><a class="mon" href="#dau" aria-label="Về đầu trang">N<i>H</i></a><a href="#album">Album</a></nav>
+<div class="hero">
+<div class="title">
+<div class="label line">Lễ thành hôn</div>
+<h1>Tuấn Nghĩa<span>&amp;</span>Ngọc Hà</h1>
+<div class="date"><span>Chủ nhật</span><strong>17 . 01 . 2027</strong><span>11 giờ</span></div>
+<p class="locale">Tư gia nhà trai · Phụ Dực, Hưng Yên</p><p id="guest" hidden></p>
+<a class="btn" href="#le">Lời mời của chúng mình <svg width="15" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor"><path d="M8 2v15M2 11l6 6 6-6"/></svg></a>
+</div>
+<div class="portrait"><div class="window"><img class="pair" src="img/15.webp" fetchpriority="high" alt="Tuấn Nghĩa và Ngọc Hà"></div><img class="lotus" src="img/sen-hai-hong.webp" alt=""><b aria-hidden="true">✧</b></div>
+</div>
+</section>
+<div aria-hidden="true" class="bough jasmine"></div><section id="le">
+<div class="rings" aria-hidden="true"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="44" cy="46" r="26"/><circle cx="77" cy="46" r="26"/><path d="M36 10L40 5H48L52 10L44 20Z M36 10H52 M40 5L44 20L48 5 M79 5V15 M74 10H84"/></svg></div>
+<div class="label">Nghĩa và Hà</div>
+<h2>Mình về chung nhà</h2>
+<p class="letterText">Từ nay, mỗi lần nói “về nhà”, chúng mình sẽ cùng nghĩ đến một nơi. Và trong ngày đầu tiên của hành trình ấy, chúng mình mong được nhìn thấy những gương mặt thân quen giữa hai bên gia đình.</p>
+<div class="moment"><img src="img/14.webp" alt="Nghĩa nhìn Hà trong ngày chụp ảnh cưới"><img src="img/10.webp" alt="Hà và Nghĩa tựa đầu bên nhau"><img class="pink" src="img/bud.webp" alt=""></div>
+<p class="letterText sign">Hẹn gặp bạn trong ngày vui của chúng mình.</p>
+<div class="wedding-panel" id="loi-moi"><div class="engraving" aria-hidden="true"><div class="duyen"></div></div><img class="fresh top-flower" src="img/corner.webp" alt=""><img class="fresh foot-flower" src="img/flower.webp" alt="">
+<div class="hy" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="48" stroke-width="1.4"/><circle cx="50" cy="50" r="44"/><g stroke-width="4" stroke-linejoin="round"><path id="double" d="M17 25h32M34 18v15M20 33h28M23 40h22v9H23zM27 49l3 9M41 49l-3 9M16 58h36M23 66h22v12H23z"/><use href="#double" x="32"/></g></svg></div>
+<div class="label">Hai bên gia đình</div>
+<h2>Trân trọng kính mời</h2><div id="kinh"></div>
+<p class="invite">Đến dự lễ thành hôn của</p>
+<div class="parents"><div><small>Chú rể</small><h3>Nguyễn Tuấn Nghĩa</h3><small>Nhà trai</small><p>Mẹ Nguyễn Thị Nhịp</p></div>
+<div><small>Cô dâu</small><h3>Lê Thị Ngọc Hà</h3><small>Nhà gái</small><p>Bố Lê Hoài Sơn<br>Mẹ Trần Thị Quý</p></div></div>
+<a class="toDate" href="#lich">Xem lịch cưới ↓</a></div></section>
+<section id="lich">
+<div class="label line">Ngày chung đôi</div>
+<h2>Tháng Một, 2027</h2>
+<div class="daybook">
+<div class="month"><div class="binding" aria-hidden="true"><i></i><i></i><img src="img/no-nhan.webp" alt=""><i></i><i></i></div>
+<div id="days" aria-label="Lịch tháng 1 năm 2027"></div>
+<div class="legend">Số nhỏ bên dưới là ngày âm lịch</div>
+<div class="pick"><button data-when="16" aria-pressed="false">Thứ Bảy · 16/01</button><button data-when="17" aria-pressed="true">Chủ nhật · 17/01</button></div>
+</div>
+<div class="schedule" aria-live="polite">
+<div id="sat" hidden><div class="label">Thứ Bảy · 16.01.2027</div><h3>Ngày 9 tháng Chạp</h3><p>Gia đình sẽ thông báo sau về lịch ngày 16/01. Lễ thành hôn diễn ra lúc 11 giờ ngày 17/01 tại nhà trai.</p><button class="btn" id="sunday">Xem lễ thành hôn</button></div>
+<div id="sun">
+<div class="label">Lễ thành hôn tại nhà trai</div>
+<div class="bigTime">11:00</div><h3>Chủ nhật, 17.01.2027</h3>
+<p>Ngày 10 tháng Chạp năm Bính Ngọ<br>Thôn An Bài 3, xã Phụ Dực, tỉnh Hưng Yên</p>
+<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Thôn+An+Bài+3+Phụ+Dực+Hưng+Yên" target="_blank" rel="noreferrer">Xem khu vực làm lễ ↗</a><div id="clock"></div>
+<div class="actions"><a class="btn" download href="le-cuoi.ics">Lưu lịch cưới</a><a class="btn outline" href="#xac-nhan">Xác nhận tham dự</a></div></div></div></div>
+</section>
+<div aria-hidden="true" class="bough rose"></div><section id="tiec">
+<div class="print"><img loading="lazy" src="img/12.webp" alt="Chân dung đôi của Nghĩa và Hà"><span>Nghĩa &amp; Hà</span><img class="sprig" src="img/flower.webp" alt=""></div>
+<div class="places">
+<h2><span>Bữa cơm</span>thân mật</h2>
+<p class="welcome">Mời bạn cùng ngồi lại bên mâm cơm,<br>chung vui với hai gia đình.</p>
+<div class="tabs"><button aria-pressed="true" data-tab="trai">Nhà trai</button><button aria-pressed="false" data-tab="gai">Nhà gái</button></div>
+<div id="trai"><h3 class="meal-date"><span>Chủ nhật</span><strong>17</strong><span>01 · 2027</span></h3>
+<p class="notice">Gia đình sẽ báo giờ dùng cơm sau.</p>
+<div class="venue"><small>Tư gia nhà trai</small><h3>Thôn An Bài 3</h3><p>Xã Phụ Dực · Hưng Yên</p></div>
+<a class="map" target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Thôn+An+Bài+3+Phụ+Dực+Hưng+Yên">Xem khu vực trên bản đồ ↗</a></div>
+<div id="gai" hidden><h3 class="waiting">Hẹn bạn ở Ninh Bình</h3>
+<p class="notice">Gia đình sẽ báo ngày và giờ dùng cơm sau.</p>
+<div class="venue"><small>Tư gia nhà gái</small><h3>Thôn Đại Kênh</h3><p>Xã Thanh Lâm · Ninh Bình</p></div>
+<a class="map" target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Thôn+Đại+Kênh+Thanh+Lâm+Ninh+Bình">Xem khu vực trên bản đồ ↗</a></div></div></section>
+<div aria-hidden="true" class="bough lan"></div><section id="album"><div class="label line">Nghĩa &amp; Hà</div><h2>Hai đứa mình</h2>
+<div class="chapters"><button data-chapter="0" aria-pressed="true">Sắc xanh &amp; nắng</button><button data-chapter="1">Váy trắng</button><button data-chapter="2">Bên nhau</button></div>
+<div id="grid" aria-label="Ảnh cưới"></div>
+<div class="filmbar"><button id="back" aria-label="Ảnh trước">←</button><span id="frame"></span><button id="forward" aria-label="Ảnh tiếp theo">→</button></div>
+<button id="more" class="btn">Xem toàn bộ 15 ảnh</button></section>
+<section id="xac-nhan">
+<img class="reply-flowers" src="img/corner.webp" alt="" loading="lazy">
+<div class="note">
+<h2><span>Xác nhận</span>tham dự</h2>
+<p class="welcome">Bạn sẽ đến chung vui chứ?<br>Nhắn cho Nghĩa và Hà biết nhé.</p>
+<form>
+<label for="your-name">Họ và tên</label>
+<input id="your-name" name="name" autocomplete="name" maxlength="90" required placeholder="Tên của bạn">
+<label for="party">Bạn muốn hồi đáp thế nào?</label>
+<select id="party" name="party"><option value="trai">Tiệc nhà trai · Hưng Yên</option><option value="gai">Tiệc nhà gái · Ninh Bình</option><option value="khong">Rất tiếc, mình không thể đến</option><option value="chuc">Chỉ gửi lời chúc</option></select>
+<div id="people">
+<label for="number">Số người <span>(gồm cả bạn)</span></label>
+<div class="counter"><button type="button" id="less" aria-label="Bớt một người">−</button><input name="count" id="number" type="number" min="1" max="10" value="1" required><button type="button" id="plus" aria-label="Thêm một người">+</button></div>
+</div>
+<label for="wish">Lời chúc <span>(không bắt buộc)</span></label>
+<textarea id="wish" maxlength="600" name="note" rows="2" placeholder="Gửi đôi lời đến Nghĩa và Hà…"></textarea>
+<button type="submit" class="btn">Gửi hồi đáp <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4" aria-hidden="true"><path d="M2 11 22 2l-8 20-4-8zM10 14 22 2"/></svg></button>
+</form>
+<p role="status" id="status"></p></div>
+<div class="kiss"><img class="portrait-rsvp" src="img/AIMGL8244.webp" width="1024" height="1536" style="height:auto" alt="Nghĩa và Hà trong trang phục cưới" loading="lazy"><img src="img/orchid.webp" class="flowers-rsvp" alt="" loading="lazy"><span>Nghĩa &amp; Hà</span></div>
+</section><div aria-hidden="true" class="bough twig"></div><footer id="cam-on">
+<div class="keepsake" aria-hidden="true"><span>N<i>H</i></span></div>
+<h2><span>Chân thành</span>cảm ơn bạn</h2>
+<p>Cảm ơn bạn đã dành thời gian đọc tấm thiệp này. Nghĩa và Hà mong được gặp bạn, cùng nâng ly và lưu lại một tấm hình thật đẹp trong ngày cưới.</p>
+<div class="wedding-date"><time datetime="2027-01-17">17 · 01 · 2027</time></div>
+<a href="#dau">Về đầu trang <svg width="15" height="17" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 18V3M2 9l6-6 6 6"/></svg></a>
+<img class="meadow" src="img/garden.webp" alt="" width="1560" height="1048" loading="lazy">
+</footer>
+</main>
+<dialog aria-label="Album ảnh cưới"><button aria-label="Đóng" id="close">×</button><button aria-label="Trước" id="prev">‹</button><img alt="Ảnh cưới phóng lớn" id="full"><button aria-label="Sau" id="next">›</button><output></output></dialog>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

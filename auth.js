@@ -1,0 +1,55 @@
+﻿import {randomBytes,timingSafeEqual,createHash} from 'node:crypto'
+import {readFile} from 'node:fs/promises'
+
+const sessions=new Map(),attempts=new Map()
+const lifetime=8*3600
+const hash=value=>createHash('sha256').update(value).digest()
+setInterval(()=>{
+ for(const [id,expires] of sessions)if(expires<=Date.now())sessions.delete(id)
+ for(const [addr,entry] of attempts)if(entry.until<=Date.now())attempts.delete(addr)
+},60000).unref()
+
+export async function authorize(req,res,end,password){
+ const sid=/(?:^|;\s*)wish_session=([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie||'')?.[1]
+ const render=async(status,message='')=>{
+  const html=await readFile(new URL('login.html',import.meta.url),'utf8')
+  res.setHeader('Content-Type','text/html; charset=utf-8')
+  end(status,html.replace('<!--error-->',message?'<p role="alert">'+message+'</p>':''))
+  return false
+ }
+ if(req.method==='GET'){
+  if(sessions.get(sid)>Date.now())return true
+  return render(200)
+ }
+ if(req.method!=='POST'||!req.headers['content-type']?.startsWith('application/x-www-form-urlencoded')||
+   (req.headers['sec-fetch-site']&&!['none','same-origin'].includes(req.headers['sec-fetch-site']))||
+   (req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host)){
+  end(403);return false
+ }
+ const redirect=id=>{
+  const secure=req.socket.encrypted||req.headers['x-forwarded-proto']==='https'||!['127.0.0.1','localhost','[::1]'].includes(new URL('http://'+req.headers.host).hostname)
+  res.setHeader('Set-Cookie','wish_session='+id+'; Path=/loi-chuc; HttpOnly; SameSite=Strict; Max-Age='+(id?lifetime:0)+(secure?'; Secure':''))
+  res.setHeader('Location','/loi-chuc')
+  end(303)
+  return false
+ }
+ let raw=''
+ req.setEncoding('utf8')
+ for await(const part of req){raw+=part;if(raw.length>4096){end(413);return false}}
+ const form=new URLSearchParams(raw)
+ if(form.has('logout')){sessions.delete(sid);return redirect('')}
+ const addr=req.socket.remoteAddress
+ let attempt=attempts.get(addr)
+ if(!attempt||attempt.until<=Date.now())attempt={count:0,until:Date.now()+60000}
+ if(attempt.count>=8)return render(429,'Bạn thử lại sau một phút nhé.')
+ if(!timingSafeEqual(hash(form.get('password')||''),hash(password))){
+  attempt.count++
+  attempts.set(addr,attempt)
+  return render(401,'Mật khẩu chưa đúng. Bạn nhập lại nhé.')
+ }
+ attempts.delete(addr)
+ sessions.delete(sid)
+ const id=randomBytes(32).toString('hex')
+ sessions.set(id,Date.now()+lifetime*1000)
+ return redirect(id)
+}
