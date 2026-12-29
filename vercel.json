@@ -1,0 +1,17 @@
+{
+  "functions": {
+    "api/loi-chuc.js": {
+      "includeFiles": "{login,guestbook}.html"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/loi-chuc",
+      "destination": "/api/loi-chuc"
+    },
+    {
+      "source": "/rsvp",
+      "destination": "/api/rsvp"
+    }
+  ]
+}

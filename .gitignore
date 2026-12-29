@@ -8,3 +8,4 @@ public/giao-huong.mp3
 public/sen.mp3
 node_modules/
 *.log
+.vercel/

@@ -1,5 +1,6 @@
-import {record,guestbook} from './wishes.js'
-﻿import http from 'node:http'
+import {submit} from './rsvp.js'
+import {guestbook} from './wishes.js'
+import http from 'node:http'
 import {fileURLToPath} from 'node:url'
 import {createReadStream} from 'node:fs'
 import {readFile,stat} from 'node:fs/promises'
@@ -14,17 +15,7 @@ http.createServer(async(req,res)=>{
  try{
  const path=new URL(req.url,'http://localhost').pathname
  if((path==='/loi-chuc'||path==='/loi-chuc/'))return await guestbook(req,res,end)
- if(req.method==='POST' && path==='/rsvp'){
- if(req.headers['content-type']!=='application/json'||req.headers['sec-fetch-site']==='cross-site')return end(403)
- let raw=''
- req.setEncoding('utf8')
- for await(const chunk of req){raw+=chunk;if(raw.length>5000)return end(413)}
- const {name,party,count,note}=JSON.parse(raw)
- if(typeof name!=='string'||!name.trim()||name.length>90||!['trai','gai','khong','chuc'].includes(party)||!Number.isInteger(count)||count<1||count>10||typeof note!=='string'||note.length>600)return end(400)
- if(party==='chuc'&&!note.trim())return end(400)
- await record({time:new Date(),name:name.trim(),party,count:['khong','chuc'].includes(party)?0:count,note:note.trim()})
- return end(201)
- }
+ if(path==='/rsvp')return end(await submit(req))
  if(!['GET','HEAD'].includes(req.method))return end(405)
  const file=path==='/'?'index.html':path.slice(1)
  const type=mime[extname(file)]

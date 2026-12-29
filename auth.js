@@ -1,6 +1,7 @@
-﻿import {randomBytes,timingSafeEqual,createHash} from 'node:crypto'
+import {randomBytes,timingSafeEqual,createHash,createHmac} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
 
+const hosted=process.env.VERCEL==='1'
 const sessions=new Map(),attempts=new Map()
 const lifetime=8*3600
 const hash=value=>createHash('sha256').update(value).digest()
@@ -10,7 +11,8 @@ setInterval(()=>{
 },60000).unref()
 
 export async function authorize(req,res,end,password){
- const sid=/(?:^|;\s*)wish_session=([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie||'')?.[1]
+ const sign=payload=>createHmac('sha256',password).update('guestbook:'+payload).digest('hex')
+ const sid=/(?:^|;\s*)wish_session=([a-f0-9]{64}(?:\.\d{13}\.[a-f0-9]{64})?)(?:;|$)/.exec(req.headers.cookie||'')?.[1]
  const render=async(status,message='')=>{
   const html=await readFile(new URL('login.html',import.meta.url),'utf8')
   res.setHeader('Content-Type','text/html; charset=utf-8')
@@ -18,7 +20,10 @@ export async function authorize(req,res,end,password){
   return false
  }
  if(req.method==='GET'){
-  if(sessions.get(sid)>Date.now())return true
+  if(hosted&&sid){
+   const [nonce,expiry,signature]=sid.split('.')
+   if(Number(expiry)>Date.now()&&timingSafeEqual(Buffer.from(signature),Buffer.from(sign(nonce+'.'+expiry))))return true
+  }else if(sessions.get(sid)>Date.now())return true
   return render(200)
  }
  if(req.method!=='POST'||!req.headers['content-type']?.startsWith('application/x-www-form-urlencoded')||
@@ -27,18 +32,21 @@ export async function authorize(req,res,end,password){
   end(403);return false
  }
  const redirect=id=>{
-  const secure=req.socket.encrypted||req.headers['x-forwarded-proto']==='https'||!['127.0.0.1','localhost','[::1]'].includes(new URL('http://'+req.headers.host).hostname)
+  const secure=hosted||req.socket?.encrypted||req.headers['x-forwarded-proto']==='https'||!['127.0.0.1','localhost','[::1]'].includes(new URL('http://'+req.headers.host).hostname)
   res.setHeader('Set-Cookie','wish_session='+id+'; Path=/loi-chuc; HttpOnly; SameSite=Strict; Max-Age='+(id?lifetime:0)+(secure?'; Secure':''))
   res.setHeader('Location','/loi-chuc')
   end(303)
   return false
  }
- let raw=''
- req.setEncoding('utf8')
- for await(const part of req){raw+=part;if(raw.length>4096){end(413);return false}}
+ let raw=req.body
+ if(raw===undefined){
+  raw=''
+  req.setEncoding('utf8')
+  for await(const part of req){raw+=part;if(raw.length>4096){end(413);return false}}
+ }
  const form=new URLSearchParams(raw)
  if(form.has('logout')){sessions.delete(sid);return redirect('')}
- const addr=req.socket.remoteAddress
+ const addr=hosted?req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||req.socket.remoteAddress:req.socket.remoteAddress
  let attempt=attempts.get(addr)
  if(!attempt||attempt.until<=Date.now())attempt={count:0,until:Date.now()+60000}
  if(attempt.count>=8)return render(429,'Bạn thử lại sau một phút nhé.')
@@ -50,6 +58,10 @@ export async function authorize(req,res,end,password){
  attempts.delete(addr)
  sessions.delete(sid)
  const id=randomBytes(32).toString('hex')
+ if(hosted){
+  const payload=id+'.'+(Date.now()+lifetime*1000)
+  return redirect(payload+'.'+sign(payload))
+ }
  sessions.set(id,Date.now()+lifetime*1000)
  return redirect(id)
 }
