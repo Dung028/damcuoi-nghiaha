@@ -51,3 +51,11 @@ body.lock:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/im
 body.lock main{background:var(--wash);box-shadow:0 20px 60px #6030402b}
 body.lock button[type=submit]:hover{background:#603343}
 
+
+/* Shift pale petals toward rose while keeping the foliage and gold centres. */
+.iv-garland,.lotus,#loi-moi .fresh,.print .sprig,.reply-flowers,.flowers-rsvp,
+.keepsake::before,.keepsake::after,.bough::before,body.lock figure img+img,
+body.book header img,body.book .empty img{
+ filter:url("#petalRose") drop-shadow(0 4px 4px #62334338)
+}
+#cam-on .meadow{filter:url("#petalRose")}
