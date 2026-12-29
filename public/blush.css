@@ -1,0 +1,53 @@
+﻿/* Blush silk, ivory paper and antique gold */
+:root{--ink:#50343c;--paper:#fffaf5;--gold:#a47852;--wine:#753f50;--rose:#874d5c;--foil:#bc9368;--linen:#fff9f3;--silk:#d5acac;--wash:radial-gradient(ellipse at 46% 30%,#fffdfa,#fff7f0 62%,#f6e5df);--blush:radial-gradient(ellipse at 50% 36%,#fff4ef,#f6dfdc 65%,#eed1cd)}
+#welcome-card{background:var(--silk);color:var(--ink)}
+.silk{filter:grayscale(.95) brightness(1.02);mix-blend-mode:screen}
+.paper-stage{box-shadow:0 18px 44px #632e3929}
+.paper-stage:before{background:linear-gradient(135deg,#cf9994,#a86670 65%,#d6aaa9);box-shadow:0 6px 22px #68363b40}
+.paper-stage:after{background:linear-gradient(130deg,#b48862,#ffedcd 48%,#c39874)}
+.iv-page{background:var(--wash);box-shadow:0 7px 23px #69384538}
+.iv-front .iv-script,.iv-front small{color:var(--wine)}
+.iv-front .iv-rule,.iv-kicker,.iv-front i{color:#865936}
+#open-invite,.title .btn,#loi-moi .toDate,.places .tabs button[aria-pressed=true],.note .btn,#cam-on a,.actions .btn,#album .btn,.chapters [aria-pressed=true]{
+ color:var(--linen);background:var(--wine);border-color:var(--wine);box-shadow:0 5px 15px #66394325
+}
+#cover-sound,#reader button,#pause{color:var(--linen);background:#703f50f5;border-color:#f1d3b8;box-shadow:0 3px 12px #5f30332b}
+#open-invite:hover,.btn:hover,#cam-on a:hover{background:#603343;color:white}
+#progress{background:#ae6574}
+#dust i{background:#c48a68;box-shadow:0 0 6px #f2d8b3}
+#dust i.petal{background:linear-gradient(140deg,#fff7ee,#d88e98)}
+#dau{background:radial-gradient(ellipse at 58% 38%,#fff4ef 0%,#f6dfdc 53%,#ebc8c7);color:var(--ink)}
+.rim{border-color:#b38b6599;outline-color:#bd93694d}
+#dau nav,.title .label,h1 span,.portrait b,#le .label,#le small,#lich .label,#album .label,#loi-moi .label,#loi-moi small{color:var(--rose)}
+h1,h2,.places h2,.note h2,#cam-on h2,.meal-date strong,.kiss span{color:var(--wine)}
+.portrait:before,.portrait:after,.window{border-color:var(--foil)}
+#le,#tiec,#cam-on{background:var(--wash)}
+#loi-moi{background:radial-gradient(ellipse closest-side,#fff4ee,#f4ddda);color:var(--ink)}
+#loi-moi .duyen{filter:sepia(.7) saturate(1.3);mix-blend-mode:multiply;opacity:.36}
+#loi-moi h2,#loi-moi h3,#loi-moi p,#loi-moi small,#loi-moi .label,#kinh{text-shadow:none}
+#loi-moi h2,#loi-moi .parents h3,#loi-moi .parents div+div:before{color:var(--wine)}
+#loi-moi .hy:before,#loi-moi .hy:after{background:linear-gradient(90deg,transparent,var(--foil))}
+#lich{background:linear-gradient(#f4ddda,#f9e9e4 50%,#f0d6d3);color:var(--ink)}
+.month{background:linear-gradient(132deg,#fffefa,#fff8f1);box-shadow:0 4px 0 -1px #d9bdb3,0 7px 0 -1px #fff5ea,0 10px 0 -2px #cdaea0,0 20px 34px #68393922}
+#clock b,#clock div+div:before,.bigTime{color:var(--wine)}
+#clock,.filmbar button,.chapters button,.pick button{border-color:#b88980}
+.actions .outline{background:transparent;color:var(--wine)}
+#album{background:var(--blush);color:var(--ink)}
+#grid:not(.all) button{box-shadow:0 18px 30px #5e383943}
+.filmbar button,.note label,.counter button,.tabs [aria-pressed=true]{color:var(--ink)}
+dialog{background:#281c21f7}
+dialog button{background:#482733cc}
+#xac-nhan{background:var(--blush)}
+.note :is(input,select,textarea){outline-color:var(--rose);background:#fffcf9dc;border-color:#bb908766}
+.counter button:not(:disabled):hover{background:var(--wine)}
+.places h2 span,.note h2 span,#cam-on h2 span,.wedding-date,.venue small,.print span{color:#855637}
+body.book{background:var(--linen);color:var(--ink)}
+body.book header{background:var(--blush);color:var(--wine)}
+body.book header small,body.book a,body.book .empty p{color:var(--ink)}
+body.book header button,body.lock button[type=submit]{background:var(--wine);color:var(--linen)}
+html:has(body.lock){background:var(--silk)}
+body.lock{background:var(--silk);color:var(--ink);isolation:isolate}
+body.lock:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/img/lua.webp) center/cover;filter:grayscale(.95) brightness(1.02);mix-blend-mode:screen}
+body.lock main{background:var(--wash);box-shadow:0 20px 60px #6030402b}
+body.lock button[type=submit]:hover{background:#603343}
+
