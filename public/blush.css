@@ -52,10 +52,16 @@ body.lock main{background:var(--wash);box-shadow:0 20px 60px #6030402b}
 body.lock button[type=submit]:hover{background:#603343}
 
 
-/* Shift pale petals toward rose while keeping the foliage and gold centres. */
-.iv-garland,.lotus,#loi-moi .fresh,.print .sprig,.reply-flowers,.flowers-rsvp,
-.keepsake::before,.keepsake::after,.bough::before,body.lock figure img+img,
-body.book header img,body.book .empty img{
- filter:url("#petalRose") drop-shadow(0 4px 4px #62334338)
-}
-#cam-on .meadow{filter:url("#petalRose")}
+
+.iv-garland{width:98%;top:58cqw}
+.lotus{width:135%;left:-17.5%;bottom:-7%}
+.bough::before,.keepsake::before,.keepsake::after{background:url(img/rose-branch.webp) center/contain no-repeat}
+.bough::before{aspect-ratio:1.8;width:min(38vw,240px)}
+.rose::before,.twig::before{transform:translateY(-56%) scaleX(-1) rotate(12deg)}
+.lan::before,.jasmine::before{transform:translateY(-55%) rotate(11deg)}
+#xac-nhan .reply-flowers{top:-16px;left:-2%;width:min(33vw,215px);transform:rotate(10deg)}
+.flowers-rsvp{width:58%;right:-18%;bottom:12%;scale:-1 1;rotate:-17deg}
+.keepsake:after{transform:rotate(172deg)}
+#cam-on .meadow{margin-top:clamp(-105px,-8vw,-36px);margin-bottom:-3vw;width:min(102%,1580px)}
+@media(max-width:600px){.lotus{width:143%;left:-21.5%}#cam-on .meadow{margin-top:-3vw}}
+.keepsake:after{right:-55%;top:-19%;transform:rotate(143deg)} .keepsake:before{bottom:-16%;left:-61%}
