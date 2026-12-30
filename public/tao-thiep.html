@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tạo link mời · Ngọc Hà &amp; Tuấn Nghĩa</title>
+<link rel="stylesheet" href="/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100svh;background:radial-gradient(ellipse at top,#fff8ef,#f8c2d1);color:#693344;font:15px/1.6 'Be Vietnam Pro',sans-serif}
+main{width:min(92%,480px);padding:38px 6% 20px;padding-inline:min(6vw,34px);background:#fffbf5;border:1px solid #cdaa72;border-radius:80px 80px 24px 24px;text-align:center;box-shadow:0 16px 50px #87314920}
+h1{font:clamp(28px,8vw,42px) 'Great Vibes',cursive;margin:0 0 20px}
+label,small{display:block;text-align:left}
+input,button,a{font:inherit;padding:12px;border:1px solid #cda99c;border-radius:14px;color:inherit}
+input{width:100%;margin:6px 0 14px;background:white}
+small{margin:0 0 18px}
+div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{background:#783a50;color:white;cursor:pointer}
+a{text-decoration:none}
+[disabled],a:not([href]){opacity:.5;cursor:default}
+p{min-height:1.6em;font-size:14px}
+</style>
+<main>
+<h1>Ngọc Hà &amp; Tuấn Nghĩa</h1>
+<label for="guest">Tên khách sau dòng “Trân trọng kính mời”</label>
+<input id="guest" maxlength="90" placeholder="Ví dụ như Anh Minh &amp; chị Lan" autocomplete="off">
+<label for="link">Link thiệp riêng</label>
+<input id="link" readonly placeholder="Nhập tên để tạo link">
+<small>Ai có link đều thấy tên khách. Hãy gửi riêng cho từng người.</small>
+<div><a target="_blank" rel="noopener">Xem thiệp</a><button disabled>Sao chép link</button></div>
+<p role="status"></p>
+</main>
+<script>
+const guest=document.querySelector('#guest'),link=document.querySelector('#link')
+const preview=document.querySelector('a'),copy=document.querySelector('button'),notice=document.querySelector('p')
+function update(){
+  const name=guest.value.trim()
+  const url=new URL('/',location.origin)
+  url.searchParams.set('khach',name)
+  link.value=name?url.href:''
+  copy.disabled=!name
+  if(name)preview.href=url.href
+  else preview.removeAttribute('href')
+  notice.textContent=''
+}
+guest.oninput=update
+window.onpageshow=update
+link.onclick=()=>link.select()
+copy.onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(link.value)
+    notice.textContent='Đã sao chép link thiệp.'
+  }catch{
+    link.select()
+    notice.textContent='Bạn hãy sao chép đường dẫn đã chọn.'
+  }
+}
+</script>
+</html>

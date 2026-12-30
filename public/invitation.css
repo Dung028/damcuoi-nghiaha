@@ -15,12 +15,12 @@
 .iv-caption{position:relative;width:100%;padding:7cqw 5cqw 8cqw;display:grid;justify-items:center}
 .iv-kicker,.iv-front small{font:500 max(11px,3.15cqw)/1.4 'Be Vietnam Pro';letter-spacing:.2em;text-transform:uppercase;color:#775720}
 .iv-kicker{margin:1cqw 0 3cqw}
-.iv-front .iv-script{font-size:16cqw}
+.iv-front .iv-script{font-size:9.6cqw;white-space:nowrap;margin:2cqw 0 3cqw}.iv-front .iv-script i{font-size:6cqw}
 .iv-front i{font:italic 9cqw var(--serif);color:#976925}
 .iv-front .iv-rule{font-size:6.1cqw;letter-spacing:.1em}
 .iv-front small{margin:4cqw 0 1cqw;letter-spacing:.14em;color:#345344;font-weight:400}
 #to-guest{font:italic 600 7.4cqw/1.25 var(--serif);max-width:96%;overflow-wrap:anywhere}
-#to-guest.long{font-size:6cqw}
+#to-guest.long{font-size:5.6cqw;text-wrap:balance;text-align:center}
 #open-invite{margin-bottom:auto;flex:none;display:flex;align-items:center;justify-content:center;gap:18px;min-width:185px;padding:13px 26px;border:1px solid #fff1cc;border-radius:42px;color:#183e30;background:linear-gradient(115deg,#ffefca,#e6c789);font:500 16px 'Be Vietnam Pro';box-shadow:0 7px 22px #0005}
 #welcome-card.leaving{opacity:0;pointer-events:none}
 #dau h1[tabindex="-1"]:focus{outline:0}
