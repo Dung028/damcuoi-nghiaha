@@ -27,9 +27,11 @@ fields.party.onchange=()=>{
 }
 for(const tab of document.querySelectorAll('[data-tab]')) tab.onclick=()=>selectSide(tab.dataset.tab)
 selectSide(params.get('nha')==='gai'?'gai':'trai')
+let weddingTime=Date.parse('2027-01-17T11:30:00+07:00')
 function tick(){
- const left=Math.floor((Date.parse('2027-01-17T11:00:00+07:00')-Date.now())/1000)
- if(left<=0){$('#clock').hidden=true;return}
+ const left=Math.floor((weddingTime-Date.now())/1000)
+ $('#clock').hidden=left<=0
+ if(left<=0)return
  const digits=[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60]; if(!$('#clock').children.length)$('#clock').innerHTML=['Ngày','Giờ','Phút','Giây'].map(label=>'<div><b></b>'+label+'</div>').join('')
  digits.forEach((n,i)=>{
   const b=$('#clock').children[i].firstChild, v=String(n).padStart(2,'0')

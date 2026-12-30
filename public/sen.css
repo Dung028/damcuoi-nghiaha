@@ -288,3 +288,11 @@
  #xac-nhan .reply-flowers{top:-28px}
 }
 
+
+#lich .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#lich .pick button{line-height:1.6;padding:7px 2px;letter-spacing:0}
+#lich .pick button:first-child{grid-column:1/-1}
+#hours:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:12px auto 20px}
+#hours button{padding:9px 7px;border:1px solid #cd9d97;border-radius:22px;font:12px "Be Vietnam Pro";color:var(--wine)}
+#hours button[aria-pressed=true],#lich .pick button[aria-pressed=true]{background:var(--wine);color:white}
+#clock[hidden]{display:none}

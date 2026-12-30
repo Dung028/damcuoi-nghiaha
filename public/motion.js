@@ -114,11 +114,35 @@ for(let i=1;i<=31;i++){
  }
  days.append(d)
 }
-function pick(n){
- document.querySelectorAll('[data-when]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.when===n))
- $('#sat').hidden=n!=='16'
- $('#sun').hidden=n==='16'
- if(innerWidth<=800) $('.schedule').scrollIntoView({block:'nearest'})
+const slots={
+ sat:{day:16,side:'gai',times:['10:00','15:00','16:00','17:00','18:00']},
+ early:{day:17,side:'gai',times:['07:00']},
+ main:{day:17,side:'trai',times:['11:30']}
 }
-document.querySelectorAll('[data-when]').forEach(b=>b.onclick=()=>pick(b.dataset.when))
-$('#sunday').onclick=()=>pick('17')
+function pick(slot,time=slots[slot].times[0],scroll=true){
+ const {day,side,times}=slots[slot]
+ const bride=side==='gai'
+ document.querySelectorAll('[data-when]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.when)===day))
+ document.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.slot===slot))
+ $('#event-info .label').textContent=bride?'Lịch cưới tại nhà gái':'Lễ thành hôn tại nhà trai'
+ $('.bigTime').textContent=time
+ $('#hours').hidden=times.length===1
+ $('#hours').replaceChildren(...times.map(hour=>{
+   const button=document.createElement('button')
+   button.textContent=hour
+   button.setAttribute('aria-pressed',time===hour)
+   button.onclick=()=>pick(slot,hour,false)
+   return button
+ }))
+ $('#event-info h3').textContent=day===16?'Thứ Bảy, 16.01.2027':'Chủ nhật, 17.01.2027'
+ $('#event-info p').textContent=bride?'Thôn Đại Kênh, xã Thanh Lâm, tỉnh Ninh Bình':'Thôn An Bài 3, xã Phụ Dực, tỉnh Hưng Yên'
+ $('#event-info .map').href=$('#'+side+' .map').href
+ $('#event-info [download]').href=bride?'nha-gai-'+day+'-'+time.slice(0,2)+'.ics':'le-cuoi.ics?v=2'
+ $('#event-info .outline').onclick=()=>selectSide(side)
+ weddingTime=Date.parse('2027-01-'+day+'T'+time+':00+07:00')
+ tick()
+ if(scroll&&innerWidth<=800) $('.schedule').scrollIntoView({block:'nearest'})
+}
+document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>pick(b.dataset.slot))
+document.querySelectorAll('[data-when]').forEach(b=>b.onclick=()=>pick(b.dataset.when==='16'?'sat':'main'))
+pick(params.get('nha')==='gai'?'sat':'main',undefined,false)
