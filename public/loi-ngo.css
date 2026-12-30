@@ -92,3 +92,17 @@
   .family-row h3 span {display:block}
   #loi-moi .family-row p {font-size:clamp(16px,4.95cqw,25px)}
 }
+
+#cam-on .nh-mark {
+  width:min(78%,356px);
+  margin:0 auto 24px;
+  pointer-events:none;
+}
+.nh-mark svg {
+  display:block;
+  width:100%;
+  overflow:visible;
+  opacity:.54;
+  filter:drop-shadow(0 -1px .5px #77324254) drop-shadow(0 2px .6px #fff);
+}
+.nh-mark text {font:94px var(--script)}

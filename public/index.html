@@ -8,7 +8,7 @@
 <script defer src="/so-loi-chuc.js"></script>
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=4"><script defer src="xung-ho.js"></script><script defer src="app.js?v=19"></script>
 <link rel="stylesheet" href="motion.css?v=5"><link rel="stylesheet" href="sen.css?v=24"><script defer src="motion.js?v=14"></script>
-<link rel="stylesheet" href="invitation.css?v=11"><script defer src="invitation.js?v=12"></script><link rel="stylesheet" href="/blush.css?v=4"><link rel="stylesheet" href="/loi-ngo.css?v=4"><script defer src="/loi-ngo.js"></script></head>
+<link rel="stylesheet" href="invitation.css?v=11"><script defer src="invitation.js?v=12"></script><link rel="stylesheet" href="/blush.css?v=4"><link rel="stylesheet" href="/loi-ngo.css?v=5"><script defer src="/loi-ngo.js"></script></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goldInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .6  0 0 0 0 .39  0 0 0 0 .12  -1 0 0 1 0"/></filter></defs></svg>
 <section hidden id="welcome-card" role="dialog" aria-modal="true" aria-label="Thiệp cưới Ngọc Hà và Tuấn Nghĩa">
 <div class="silk" aria-hidden="true"></div>
@@ -164,7 +164,27 @@
 <button id="wish-more" type="button" hidden>Xem thêm lời chúc</button>
 </section>
 <div aria-hidden="true" class="bough twig"></div><footer id="cam-on">
-<div class="keepsake" aria-hidden="true"><span>N<i>H</i></span></div>
+<div class="nh-mark" aria-hidden="true">
+<svg viewBox="0 0 360 180" fill="none">
+<defs>
+  <linearGradient id="rose-ink" x2=".3" y2="1">
+    <stop stop-color="#a86674"/><stop offset=".52" stop-color="#ce938c"/><stop offset="1" stop-color="#ab6b68"/>
+  </linearGradient>
+  <g id="nh-scroll" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+    <path d="M12 90C51 90 70 65 85 80C96 92 65 105 67 85C69 68 92 51 119 57"/>
+    <path d="M33 88Q62 87 77 103T121 117M52 86Q62 72 61 68Q51 72 52 86Z"/>
+    <path d="M42 93Q52 104 62 102Q56 94 42 93Z" fill="currentColor"/>
+    <circle cx="22" cy="84" r="1.4" fill="currentColor"/>
+  </g>
+</defs>
+<g color="#c28d73">
+  <use href="#nh-scroll" transform="scale(.82 1)"/><use href="#nh-scroll" transform="rotate(180 180 90) scale(.82 1)"/>
+  <path d="M104 40Q143 8 172 15M188 15Q219 8 256 40M104 140Q143 172 172 165M188 165Q219 172 256 140" stroke="currentColor"/>
+  <path d="M180 6Q181 14 187 15Q181 16 180 24Q179 16 173 15Q179 14 180 6M180 156Q181 164 187 165Q181 166 180 174Q179 166 173 165Q179 164 180 156" fill="currentColor"/>
+</g>
+<g fill="url(#rose-ink)"><text x="87" y="101">N</text><text x="131" y="132">H</text></g>
+</svg>
+</div>
 <p>Cảm ơn bạn đã dành thời gian đọc tấm thiệp này. Nghĩa và Hà mong được gặp bạn, cùng nâng ly và lưu lại một tấm hình thật đẹp trong ngày cưới.</p>
 <div class="wedding-date"><time datetime="2027-01-17">17 · 01 · 2027</time></div>
 <a href="#dau">Về đầu trang <svg width="15" height="17" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 18V3M2 9l6-6 6 6"/></svg></a>
