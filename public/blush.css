@@ -1,7 +1,7 @@
 ﻿/* Blush silk, ivory paper and antique gold */
-:root{--ink:#50343c;--paper:#fffaf5;--gold:#a47852;--wine:#753f50;--rose:#874d5c;--foil:#bc9368;--linen:#fff9f3;--silk:#d5acac;--wash:radial-gradient(ellipse at 46% 30%,#fffdfa,#fff7f0 62%,#f6e5df);--blush:radial-gradient(ellipse at 50% 36%,#fff4ef,#f6dfdc 65%,#eed1cd)}
+:root{--ink:#50343c;--paper:#fffaf5;--gold:#a47852;--wine:#833e55;--rose:#8b415b;--foil:#bc9368;--linen:#fff9f3;--silk:#f6bdcd;--wash:radial-gradient(ellipse at 46% 30%,#fffdfa,#fff7f0 62%,#f6e5df);--blush:radial-gradient(ellipse at 50% 36%,#fff4f3,#ffdee5 65%,#f8cdd7)}
 #welcome-card{background:var(--silk);color:var(--ink)}
-.silk{filter:grayscale(.95) brightness(1.02);mix-blend-mode:screen}
+
 .paper-stage{box-shadow:0 18px 44px #632e3929}
 .paper-stage:before{background:linear-gradient(135deg,#cf9994,#a86670 65%,#d6aaa9);box-shadow:0 6px 22px #68363b40}
 .paper-stage:after{background:linear-gradient(130deg,#b48862,#ffedcd 48%,#c39874)}
@@ -16,18 +16,18 @@
 #progress{background:#ae6574}
 #dust i{background:#c48a68;box-shadow:0 0 6px #f2d8b3}
 #dust i.petal{background:linear-gradient(140deg,#fff7ee,#d88e98)}
-#dau{background:radial-gradient(ellipse at 58% 38%,#fff4ef 0%,#f6dfdc 53%,#ebc8c7);color:var(--ink)}
+#dau{background:radial-gradient(ellipse at 58% 38%,#fff4f3 0%,#ffdee5 53%,#f5c3d1);color:var(--ink)}
 .rim{border-color:#b38b6599;outline-color:#bd93694d}
 #dau nav,.title .label,h1 span,.portrait b,#le .label,#le small,#lich .label,#album .label,#loi-moi .label,#loi-moi small{color:var(--rose)}
 h1,h2,.places h2,.note h2,#cam-on h2,.meal-date strong,.kiss span{color:var(--wine)}
 .portrait:before,.portrait:after,.window{border-color:var(--foil)}
 #le,#tiec,#cam-on{background:var(--wash)}
-#loi-moi{background:radial-gradient(ellipse closest-side,#fff4ee,#f4ddda);color:var(--ink)}
+#loi-moi{background:radial-gradient(ellipse closest-side,#fff4ee,#fcdae2);color:var(--ink)}
 #loi-moi .duyen{filter:sepia(.7) saturate(1.3);mix-blend-mode:multiply;opacity:.36}
 #loi-moi h2,#loi-moi h3,#loi-moi p,#loi-moi small,#loi-moi .label,#kinh{text-shadow:none}
 #loi-moi h2,#loi-moi .parents h3,#loi-moi .parents div+div:before{color:var(--wine)}
 #loi-moi .hy:before,#loi-moi .hy:after{background:linear-gradient(90deg,transparent,var(--foil))}
-#lich{background:linear-gradient(#f4ddda,#f9e9e4 50%,#f0d6d3);color:var(--ink)}
+#lich{background:linear-gradient(#fcdae2,#fff0ef 50%,#fad6dd);color:var(--ink)}
 .month{background:linear-gradient(132deg,#fffefa,#fff8f1);box-shadow:0 4px 0 -1px #d9bdb3,0 7px 0 -1px #fff5ea,0 10px 0 -2px #cdaea0,0 20px 34px #68393922}
 #clock b,#clock div+div:before,.bigTime{color:var(--wine)}
 #clock,.filmbar button,.chapters button,.pick button{border-color:#b88980}
@@ -47,7 +47,7 @@ body.book header small,body.book a,body.book .empty p{color:var(--ink)}
 body.book header button,body.lock button[type=submit]{background:var(--wine);color:var(--linen)}
 html:has(body.lock){background:var(--silk)}
 body.lock{background:var(--silk);color:var(--ink);isolation:isolate}
-body.lock:before{content:"";position:fixed;inset:0;z-index:-1;background:url(/img/lua.webp) center/cover;filter:grayscale(.95) brightness(1.02);mix-blend-mode:screen}
+
 body.lock main{background:var(--wash);box-shadow:0 20px 60px #6030402b}
 body.lock button[type=submit]:hover{background:#603343}
 
@@ -65,3 +65,24 @@ body.lock button[type=submit]:hover{background:#603343}
 #cam-on .meadow{margin-top:clamp(-105px,-8vw,-36px);margin-bottom:-3vw;width:min(102%,1580px)}
 @media(max-width:600px){.lotus{width:143%;left:-21.5%}#cam-on .meadow{margin-top:-3vw}}
 .keepsake:after{right:-55%;top:-19%;transform:rotate(143deg)} .keepsake:before{bottom:-16%;left:-61%}
+/* Rose satin with independent foreground branches */
+.silk{
+ position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+ background:
+ radial-gradient(ellipse 67% 74% at 50% 45%,#fff6f1 0%,#ffe6e7aa 43%,transparent 81%),
+ radial-gradient(ellipse 100% 97% at 110% -36%,transparent 52%,#fff7ee99 62%,#fff9eeab 64%,#ce748b3b 67%,transparent 79%),
+ radial-gradient(ellipse 97% 86% at -16% 133%,transparent 55%,#de819950 66%,#fff4eee0 70%,transparent 83%),
+ linear-gradient(124deg,#dc859c,#ffc4d2 16%,#ffdae0 34%,#f7b7c7 69%,#ffced6 85%,#e994aa)
+}
+.silk:before,.silk:after{
+ content:"";position:absolute;width:min(37vw,65vh,650px);aspect-ratio:1.8;
+ background:url(img/rose-branch.webp) center/contain no-repeat;
+ filter:drop-shadow(4px 12px 9px #75303945)
+}
+.silk:before{top:-8%;left:-4%;transform:scaleY(-1) rotate(-10deg)}
+.silk:after{bottom:-6%;right:-6%;width:min(33vw,60vh,590px);transform:scaleX(-1) rotate(7deg)}
+@media(orientation:portrait){
+ .silk:before,.silk:after{width:min(62vw,365px)}
+ .silk:before{top:-3%;left:-9%;width:min(58vw,365px)}
+ .silk:after{bottom:-2%;right:-8%;width:min(49vw,298px)}
+}
