@@ -106,11 +106,10 @@ for(let i=1;i<=31;i++){
  const marked=i===16||i===17
  const d=document.createElement(marked?'button':'span')
  if(i===1)d.style.gridColumn='5'
- const lunar=i<8?i+23:i-7
- d.innerHTML=i+'<sub>'+lunar+(i===1?'/11':i===8?'/12':'')+'</sub>'
+ d.textContent=i
  if(marked){
  d.dataset.when=i
- d.setAttribute('aria-label',i+' tháng 1, ngày '+lunar+' tháng Chạp')
+ d.setAttribute('aria-label',i+' tháng 1 năm 2027')
  d.setAttribute('aria-pressed',i===17)
  }
  days.append(d)

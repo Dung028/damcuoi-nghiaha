@@ -32,13 +32,13 @@
 #days{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;row-gap:10px}
 #days strong{padding:0 0 10px;font:13px 'Be Vietnam Pro';border-bottom:1px solid #b59a6166}
 #days span,#days button{font:24px/1 var(--serif);display:grid;justify-content:center;align-content:center;position:relative;height:48px}
-#days sub{font:10px 'Be Vietnam Pro';opacity:.83;margin-top:3px}
+
 #days button{color:#b04e3e;isolation:isolate}
 #days button:before{content:'';position:absolute;inset:-3% 0 -6%;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 58 57' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M29 55 C16 45 1 32 1 17 C1 0 20 -4 29 8 C38 -4 57 0 57 17 C57 32 42 45 29 55Z' stroke='%23b04e3e' fill='%23f9dfcc'/%3E%3C/svg%3E");z-index:-1;transition:.35s}
 #days button[aria-pressed=true]{color:white}
 #days button[aria-pressed=true]:before{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 58 57' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M29 55 C16 45 1 32 1 17 C1 0 20 -4 29 8 C38 -4 57 0 57 17 C57 32 42 45 29 55Z' fill='%23a24737'/%3E%3C/svg%3E");animation:beat 2.2s ease-in-out infinite}
 @keyframes beat{50%{scale:1.065}}
-.legend{font-size:11px;margin:18px 0 13px;color:#76623c}
+.pick{margin-top:18px}
 .pick,.chapters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .pick button,.chapters button{padding:9px 14px;border:1px solid #a89463;border-radius:28px;font-size:12px}
 .pick [aria-pressed=true]{background:var(--ink);color:white}
@@ -66,13 +66,13 @@
 #lich{padding:58px 4%}
 .daybook{grid-template-columns:100%;max-width:495px;gap:48px;margin-top:28px}
 #days span,#days button{font-size:20px;height:39px}
-#days sub{font-size:9px;margin-top:1px}
+
 #days{row-gap:7px}
 .pick button,.chapters button{font-size:11px;padding:9px 11px}
 .schedule p{font-size:13px}
 .chapters{gap:6px}
 }
-@media(max-width:355px){#days button{font-size:17px}#days button:before{inset:0 -2px}#days sub{font-size:8px}.pick button,.chapters button{padding:7px 8px;font-size:10px}}
+@media(max-width:355px){#days button{font-size:17px}#days button:before{inset:0 -2px}.pick button,.chapters button{padding:7px 8px;font-size:10px}}
 
 #days span,#days button,.bigTime,.date strong,.schedule h3{font-variant-numeric:lining-nums}
 
