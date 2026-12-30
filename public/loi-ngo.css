@@ -41,3 +41,54 @@
   #le .moment .pink {left:-4%;width:45%}
   #le > .letterText.sign {max-width: min(86%, 14em)}
 }
+#loi-moi .families {
+  width:min(96%,900px);
+  margin:clamp(20px,3vw,36px) auto 0;
+  container-type:inline-size;
+}
+.family-row {
+  display:grid;
+  grid-template-columns:54% 46%;
+  align-items:start;
+  position:relative;
+  padding:clamp(18px,3cqw,28px) 0;
+}
+.family-row::before {
+  content:"";
+  position:absolute;
+  left:54%;
+  top:0;
+  bottom:0;
+  width:1px;
+  background:linear-gradient(transparent,#be905a 75%);
+}
+.family-row + .family-row::before {transform:scaleY(-1)}
+.family-row + .family-row::after {
+  content:"✧";
+  position:absolute;
+  left:54%;
+  top:0;
+  transform:translate(-50%,-50%);
+  color:#a16c32;
+  background:#fff0eb;
+  border-radius:50%;
+  font:24px/1.1 serif;
+}
+#loi-moi .family-row small{font-size:clamp(10px,1.45cqw,12px);letter-spacing:.22em}
+#loi-moi .family-row h3 {
+  margin:12px 0 0;
+  color:var(--wine);
+  font:400 5.7cqw/1.25 var(--script);
+}
+.family-row h3 span {white-space:nowrap}
+#loi-moi .family-row p {
+  margin:14px 0 0;
+  font:italic 500 clamp(16px,3.45cqw,30px)/1.35 "Loi Ngo",serif;
+  color:#683948;
+  text-wrap:balance;
+}
+@container (max-width:620px) {
+  #loi-moi .family-row h3 {font-size:8.4cqw;margin-top:6px}
+  .family-row h3 span {display:block}
+  #loi-moi .family-row p {font-size:clamp(16px,4.95cqw,25px)}
+}
