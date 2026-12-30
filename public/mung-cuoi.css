@@ -1,0 +1,29 @@
+#mung-cuoi[hidden]{display:none}
+#mung-cuoi{
+  padding:60px 5% 86px;
+  text-align:center;
+  color:var(--wine);
+  background:linear-gradient(#fce0e6,#fff3ee 55%,#fce0e6);
+}
+#mung-cuoi h2{margin:12px auto}
+#mung-cuoi p{font:italic 500 clamp(21px,2vw,27px)/1.45 "Loi Ngo",serif;text-wrap:balance;margin:12px auto 24px}
+#mung-cuoi summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
+  width:fit-content;margin:auto;padding:13px 26px;border-radius:40px;
+  background:var(--wine);color:#fff9ed;box-shadow:0 6px 16px #76334e23;
+}
+#mung-cuoi summary::-webkit-details-marker{display:none}
+#mung-cuoi details[open] summary span:first-of-type,
+#mung-cuoi details:not([open]) summary span:last-of-type{display:none}
+.gift-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:34px auto 22px;max-width:704px}
+.gift-pair article{
+  position:relative;background:#fffcf7;border:1px solid #c99d76;border-radius:96px 96px 20px 20px;
+  outline:1px solid #debb9775;outline-offset:-7px;padding:38px 24px 28px;box-shadow:0 10px 28px #76334e12;
+}
+.gift-pair article:before{content:'';position:absolute;top:-12px;left:-12px;width:39%;height:90px;background:url('/img/rose-branch.webp') center/contain no-repeat;transform:rotate(-18deg);pointer-events:none}
+.gift-pair article+article:before{left:auto;right:-12px;transform:scaleX(-1) rotate(-18deg)}
+#mung-cuoi .gift-pair h3{font:400 44px/1.35 var(--script);margin:6px auto 14px;color:var(--wine)}
+.gift-pair img{display:block;width:100%;max-width:266px;height:auto;margin:0 auto 20px;background:white;padding:10px;border-radius:8px}
+.gift-pair a{color:var(--wine);font-size:14px;border-bottom:1px solid #c99d76;padding-bottom:4px}
+#mung-cuoi details>small{display:block;font-size:13px;text-transform:none;letter-spacing:normal}
+@media(max-width:660px){.gift-pair{grid-template-columns:1fr;max-width:340px}}
