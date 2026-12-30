@@ -49,7 +49,6 @@ function paint(){
  c.style.zIndex=10-d
  c.inert=!grid.classList.contains('all')&&d>2
  })
- document.querySelectorAll('[data-chapter]').forEach((b,i)=>b.setAttribute('aria-pressed',i===(slide<5?0:slide<11?1:2)))
  $('#frame').textContent=String(slide+1).padStart(2,'0')+' / 15'
 }
 function move(n){slide=(slide+n+15)%15;paint();autoAt=Date.now()+7500}
@@ -90,12 +89,6 @@ if(!CSS.supports('animation-timeline: scroll()')){
  },{passive:true})
 }
 
-document.querySelectorAll('[data-chapter]').forEach((btn,i)=>{
- btn.onclick=()=>{
- if(grid.classList.contains('all'))$('#more').click()
- move([0,5,11][i]-slide)
- }
-})
 const days=$('#days')
 for(const d of ['T2','T3','T4','T5','T6','T7','CN']){
  const label=document.createElement('strong')

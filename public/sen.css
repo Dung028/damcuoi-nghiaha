@@ -39,11 +39,11 @@
 #days button[aria-pressed=true]:before{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 58 57' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M29 55 C16 45 1 32 1 17 C1 0 20 -4 29 8 C38 -4 57 0 57 17 C57 32 42 45 29 55Z' fill='%23a24737'/%3E%3C/svg%3E");animation:beat 2.2s ease-in-out infinite}
 @keyframes beat{50%{scale:1.065}}
 .pick{margin-top:18px}
-.pick,.chapters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.pick button,.chapters button{padding:9px 14px;border:1px solid #a89463;border-radius:28px;font-size:12px}
+.pick{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pick button{padding:9px 14px;border:1px solid #a89463;border-radius:28px;font-size:12px}
 .pick [aria-pressed=true]{background:var(--ink);color:white}
-.chapters{margin-top:26px}
-.chapters [aria-pressed=true]{background:#f5e6bf;color:var(--ink)}
+
+
 .bigTime{font:clamp(64px,7vw,98px)/1 var(--serif);margin:20px 0 4px}
 .schedule h3{margin-top:10px}
 .schedule>div{animation:rise .55s both}
@@ -68,11 +68,11 @@
 #days span,#days button{font-size:20px;height:39px}
 
 #days{row-gap:7px}
-.pick button,.chapters button{font-size:11px;padding:9px 11px}
+.pick button{font-size:11px;padding:9px 11px}
 .schedule p{font-size:13px}
-.chapters{gap:6px}
+
 }
-@media(max-width:355px){#days button{font-size:17px}#days button:before{inset:0 -2px}.pick button,.chapters button{padding:7px 8px;font-size:10px}}
+@media(max-width:355px){#days button{font-size:17px}#days button:before{inset:0 -2px}.pick button{padding:7px 8px;font-size:10px}}
 
 #days span,#days button,.bigTime,.date strong,.schedule h3{font-variant-numeric:lining-nums}
 
