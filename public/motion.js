@@ -47,7 +47,7 @@ function paint(){
  c.style.setProperty('--rot',x*5+'deg')
  c.style.setProperty('--alpha',d>2?0:d===0?1:d===1?.8:.46)
  c.style.zIndex=10-d
- c.inert=!grid.classList.contains('all')&&d>2
+ c.inert=d>2
  })
  $('#frame').textContent=String(slide+1).padStart(2,'0')+' / 15'
 }
@@ -58,13 +58,12 @@ cards.forEach((card,i)=>{
  card.ondragstart=()=>false
  card.onclick=()=>{
  if(dragged)return
- if(grid.classList.contains('all')||slide===i)show(i)
+ if(slide===i)show(i)
  else move(i-slide)
  }
 })
 grid.onpointerdown=e=>{
  dragged=false
- if(grid.classList.contains('all'))return
  down=e.clientX
  e.target.setPointerCapture(e.pointerId)
 }
@@ -72,13 +71,6 @@ grid.onpointercancel=()=>down=undefined
 grid.onpointerup=e=>{
  if(down!==undefined&&Math.abs(e.clientX-down)>32){dragged=true;move(e.clientX<down?1:-1);setTimeout(()=>dragged=false,250)}
  down=undefined
-}
-$('#more').onclick=()=>{
- const all=grid.classList.toggle('all')
- $('.filmbar').hidden=all
- $('#more').textContent=all?'Thu gọn album':'Xem toàn bộ 15 ảnh'
- paint()
- if(!all)$('#album').scrollIntoView()
 }
 paint()
 // Native scroll timelines keep decorative movement off the JS scroll path.
