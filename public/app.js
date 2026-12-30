@@ -9,11 +9,6 @@ if(guest){
  fields.namedItem('name').value=guest
 }
 function selectSide(side){
- for(const tab of document.querySelectorAll('[data-tab]')){
-  const active=tab.dataset.tab===side
-  tab.setAttribute('aria-pressed',active)
-  $('#'+tab.dataset.tab).hidden=!active
- }
  fields.party.value=side
  fields.party.dispatchEvent(new Event('change'))
 }
@@ -25,7 +20,6 @@ fields.party.onchange=()=>{
  $('form [type=submit]').firstChild.textContent=wishOnly?'Gửi lời chúc ':'Gửi hồi đáp '
  $('#people').hidden=fields.count.disabled=skip
 }
-for(const tab of document.querySelectorAll('[data-tab]')) tab.onclick=()=>selectSide(tab.dataset.tab)
 selectSide(params.get('nha')==='gai'?'gai':'trai')
 let weddingTime=Date.parse('2027-01-17T11:30:00+07:00')
 function tick(){

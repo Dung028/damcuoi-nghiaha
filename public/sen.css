@@ -305,3 +305,11 @@
   transform:rotate(-9deg);
   filter:drop-shadow(0 2px 2px #5a2b1729);
 }
+
+#tiec .venue {padding:18px 0 4px;border-top:1px solid #c3956759}
+#tiec .venue+.venue {margin-top:22px}
+#tiec .venue h3 {color:var(--wine);font:400 clamp(38px,3.4vw,48px)/1.24 var(--script);margin:0 0 6px}
+#tiec .venue p {font-size:14px;line-height:1.6;margin:10px 0 14px}
+#tiec .venue .meal-hour {margin:6px 0;font:500 20px/1.35 "Loi Ngo",serif;font-style:italic}
+#tiec .meal-hour strong {display:block;color:var(--wine);font:600 clamp(18px,5.6vw,24px)/1.35 var(--serif);font-variant-numeric:lining-nums}
+#tiec .venue .map {margin:0}
