@@ -15,6 +15,7 @@ function invite(row){
   const url=new URL('/',location.origin)
   url.searchParams.set('khach',name)
   if(mode)url.searchParams.set('xung',mode)
+  loiNgo(url)
   return {sentence:loiMoi.sentence(name,mode),link:name?url.href:''}
 }
 function show(text){el('msg').textContent=text}
@@ -66,6 +67,7 @@ function render(){
     el('list').append(card)
   })
 }
+el('editor').addEventListener('edit',()=>{dirty=true;render()})
 el('prev').onclick=()=>{page--;render();el('list').scrollIntoView()}
 el('next').onclick=()=>{page++;render();el('list').scrollIntoView()}
 el('add').onclick=()=>{

@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex">
 <title>Tạo link mời · Ngọc Hà &amp; Tuấn Nghĩa</title>
 <link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/loi-ngo.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;display:grid;place-items:center;min-height:100svh;background:radial-gradient(ellipse at top,#fff8ef,#f8c2d1);color:#693344;font:15px/1.6 'Be Vietnam Pro',sans-serif}
@@ -35,6 +36,7 @@ p{min-height:1.6em;font-size:14px}
 <option value="">Tự chọn theo danh xưng của khách</option>
 </select>
 <output for="group guest mode"></output>
+<details id="editor"></details>
 <label for="link">Link thiệp riêng</label>
 <input id="link" readonly placeholder="Nhập tên để tạo link">
 <small>Ai có link đều thấy tên khách. Hãy gửi riêng cho từng người.</small>
@@ -43,6 +45,7 @@ p{min-height:1.6em;font-size:14px}
 <a href="/danh-sach.html" style="display:block">Tạo hàng loạt · Nhập và xuất Excel →</a>
 </main>
 <script src="/xung-ho.js"></script>
+<script src="/loi-ngo.js"></script>
 <script>
 const mode=document.querySelector('#mode')
 const group=document.querySelector('#group')
@@ -59,6 +62,7 @@ function update(){
   mode.options[0].textContent=parents?'Tự động · hai cháu':'Tự chọn theo danh xưng của khách'
   const wording=mode.value || (parents?'chau':'')
   if(wording)url.searchParams.set('xung',wording)
+  loiNgo(url)
   document.querySelector('output').textContent=loiMoi.sentence(name,wording)
   link.value=name?url.href:''
   copy.disabled=!name
@@ -67,6 +71,7 @@ function update(){
   notice.textContent=''
 }
 guest.oninput=update
+document.getElementById('editor').addEventListener('edit',update)
 group.onchange=()=>{
   mode.value=''
   update()
