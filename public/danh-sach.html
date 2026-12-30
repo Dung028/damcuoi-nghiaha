@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Danh sách khách mời · Ngọc Hà &amp; Tuấn Nghĩa</title>
+<link rel="stylesheet" href="/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#ffdae3,#fff7ef) fixed;color:#57333d;font:14px/1.55 'Be Vietnam Pro',sans-serif}
+main{width:min(1140px,96%);margin:3vh auto;background:#fffcf7;border:1px solid #e4bfb6;border-radius:24px;padding:clamp(14px,3vw,36px)}
+h1{font:clamp(36px,6vw,56px)/1.15 'Great Vibes',cursive;text-align:center;margin:14px 0;color:#843b53}
+a{color:#853952}
+nav,section,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,footer{justify-content:space-between}
+button,input,select{font:inherit;border:1px solid #d9b3ac;background:white;border-radius:10px;padding:10px;color:inherit;max-width:100%}
+button,select{cursor:pointer}
+button:hover{border-color:#873951}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:#783a50;color:white}
+section{padding:14px 0;border-bottom:1px solid #ead6cd;align-items:end}
+label{display:grid;gap:5px;font-size:13px;flex:1;min-width:min(190px,100%)}
+small{display:block;margin:12px 0}
+#msg{color:#963353;white-space:pre-line}
+article{display:grid;grid-template-columns:32px 1.4fr 1fr 1fr auto;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #ead6cd}
+article>*{min-width:0}
+article span{grid-column:2/-1;font:600 19px 'Cormorant Garamond',serif}
+article div{display:flex;gap:10px;align-items:center}
+article button{padding:7px}
+footer{margin-top:16px}
+@media(max-width:850px){
+article{grid-template-columns:1fr 1fr}
+article input,article div,article span{grid-column:1/-1}
+article b{grid-column:1/-1}
+article select{padding:9px 3px;font-size:13px}
+article input{font-size:16px}
+}
+</style>
+<main>
+<nav><a href="/tao-thiep.html">← Tạo từng thiệp</a><strong id="count"></strong></nav>
+<h1>Danh sách khách mời</h1>
+<section>
+<button id="sample">Tải mẫu Excel</button>
+<button id="load" class="primary">Nhập Excel</button>
+<input type="file" id="file" accept=".xlsx" hidden>
+<button id="add">+ Thêm khách</button>
+<button id="save" class="primary">Xuất Excel kèm link</button>
+</section>
+<small>Nhập tệp .xlsx có tên khách ở cột A, nhóm khách ở B và xưng hô ở C. Có thể để trống B và C. Mỗi lần nhập sẽ thêm khách vào cuối danh sách.</small>
+<section>
+<label>Khách của ai?<select id="groups"></select></label>
+<label>Cách xưng hô<select id="modes"></select></label>
+<button id="apply">Áp dụng cho tất cả</button>
+</section>
+<small>Chọn “Tự động” để khách của bố mẹ luôn nhận lời mời “hai cháu”. Bạn có thể chỉnh riêng từng dòng bên dưới.</small>
+<p id="msg" role="status"></p>
+<div id="list"></div>
+<footer><button id="prev">← Trước</button><strong id="page"></strong><button id="next">Sau →</button></footer>
+<small>Danh sách chỉ nằm trong tab này. Hãy xuất Excel trước khi đóng hoặc tải lại trang. Chỉ gửi cho mỗi khách đường dẫn của họ.</small>
+</main>
+<script src="/xung-ho.js"></script>
+<script src="/vendor/exceljs.min.js"></script>
+<script src="/danh-sach.js"></script>
+</html>
