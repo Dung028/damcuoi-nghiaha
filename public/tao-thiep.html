@@ -23,13 +23,18 @@ p{min-height:1.6em;font-size:14px}
 </style>
 <main>
 <h1>Ngọc Hà &amp; Tuấn Nghĩa</h1>
+<label for="group">Khách của ai?</label>
+<select id="group">
+<option value="couple">Cô dâu và chú rể</option>
+<option value="parents">Bố mẹ</option>
+</select>
 <label for="guest">Tên khách sau dòng “Trân trọng kính mời”</label>
 <input id="guest" maxlength="90" placeholder="Ví dụ như Anh Minh &amp; chị Lan" autocomplete="off">
 <label for="mode">Cách xưng hô trong lời mời</label>
 <select id="mode">
 <option value="">Tự chọn theo danh xưng của khách</option>
 </select>
-<output for="guest mode"></output>
+<output for="group guest mode"></output>
 <label for="link">Link thiệp riêng</label>
 <input id="link" readonly placeholder="Nhập tên để tạo link">
 <small>Ai có link đều thấy tên khách. Hãy gửi riêng cho từng người.</small>
@@ -39,8 +44,9 @@ p{min-height:1.6em;font-size:14px}
 <script src="/xung-ho.js"></script>
 <script>
 const mode=document.querySelector('#mode')
+const group=document.querySelector('#group')
 for(const [key,label] of Object.entries(loiMoi.choices)){
-  mode.add(new Option(key==='con'?'hai con chúng tôi (bố mẹ mời)':label,key))
+  mode.add(new Option(key==='con'?'hai con chúng tôi (bố mẹ đứng tên)':label,key))
 }
 const guest=document.querySelector('#guest'),link=document.querySelector('#link')
 const preview=document.querySelector('a'),copy=document.querySelector('button'),notice=document.querySelector('p')
@@ -48,8 +54,11 @@ function update(){
   const name=guest.value.trim()
   const url=new URL('/',location.origin)
   url.searchParams.set('khach',name)
-  if(mode.value)url.searchParams.set('xung',mode.value)
-  document.querySelector('output').textContent=loiMoi.sentence(name,mode.value)
+  const parents=group.value==='parents'
+  mode.options[0].textContent=parents?'Tự động · hai cháu':'Tự chọn theo danh xưng của khách'
+  const wording=mode.value || (parents?'chau':'')
+  if(wording)url.searchParams.set('xung',wording)
+  document.querySelector('output').textContent=loiMoi.sentence(name,wording)
   link.value=name?url.href:''
   copy.disabled=!name
   if(name)preview.href=url.href
@@ -57,6 +66,10 @@ function update(){
   notice.textContent=''
 }
 guest.oninput=update
+group.onchange=()=>{
+  mode.value=''
+  update()
+}
 mode.onchange=update
 window.onpageshow=update
 link.onclick=()=>link.select()
