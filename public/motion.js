@@ -31,7 +31,7 @@ const observer=new IntersectionObserver(entries=>{
  observer.unobserve(item.target)
  }
 },{threshold:.08})
-document.querySelectorAll('#le>*,#lich>*,.print,.places,#album h2,.note,.kiss,footer>*').forEach((el,i)=>{
+document.querySelectorAll('#le>:not(.nh-watermark),#lich>:not(.nh-watermark),.print,.places,#album h2,.note,.kiss,footer>:not(.nh-watermark)').forEach((el,i)=>{
  el.classList.add('reveal')
  el.style.setProperty('--delay',i%3*.08+'s')
  observer.observe(el)

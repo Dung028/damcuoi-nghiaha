@@ -93,16 +93,38 @@
   #loi-moi .family-row p {font-size:clamp(16px,4.95cqw,25px)}
 }
 
-#cam-on .nh-mark {
-  width:min(78%,356px);
-  margin:0 auto 24px;
+
+main > section, #cam-on, #loi-moi {position:relative;isolation:isolate}
+#nh-emblem text {font:94px var(--script)}
+body section > svg.nh-watermark, #loi-moi > svg.nh-watermark, #cam-on > svg.nh-watermark {
+  position:absolute;
+  z-index:-1;
   pointer-events:none;
+  user-select:none;
+  width:var(--mark-size,min(60vw,760px));
+  height:auto;
+  top:var(--mark-y,50%);
+  left:var(--mark-x,50%);
+  transform:translate(-50%,-50%);
+  opacity:.105;
 }
-.nh-mark svg {
-  display:block;
-  width:100%;
-  overflow:visible;
-  opacity:.54;
-  filter:drop-shadow(0 -1px .5px #77324254) drop-shadow(0 2px .6px #fff);
+#welcome-card {--mark-size:min(35vw,490px);--mark-x:20%;--mark-y:62%}
+#dau {--mark-x:33%;--mark-y:47%}
+#lich {--mark-x:70%;--mark-y:39%}
+#le {--mark-y:20%}
+#loi-moi {--mark-y:52%;--mark-x:50%}
+#tiec {--mark-x:70%;--mark-y:46%}
+#album {--mark-y:14%;--mark-size:min(52vw,570px)}
+#xac-nhan {--mark-x:31%;--mark-y:32%}
+#so-loi-chuc, #mung-cuoi {--mark-y:26%;--mark-size:min(58vw,540px)}
+#cam-on {--mark-y:clamp(148px,14vw,190px);--mark-size:min(86vw,700px)}
+@media(max-width:800px){
+  main > section[id]:not([hidden]), #cam-on, #loi-moi {--mark-size:94vw;--mark-x:50%}
+  #welcome-card {--mark-x:50%;--mark-y:9%;--mark-size:52vw}
+  #dau {--mark-y:26%}
+  #lich {--mark-y:67%}
+  #le {--mark-y:19%}
+  #tiec {--mark-y:53%}
+  #xac-nhan {--mark-y:16%}
+  #so-loi-chuc {--mark-y:125px}
 }
-.nh-mark text {font:94px var(--script)}
