@@ -39,7 +39,7 @@ function tick(){
  })
 }
 tick();setInterval(tick,1000)
-const photos=[15,12,13,14,11,1,2,3,4,5,6,7,8,9,10]
+const photos=[15,4,11,6,9,3,14,7,8,1,12,5,10,2,13]
 const dialog=$('dialog')
 let current=0
 function show(i){
