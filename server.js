@@ -1,5 +1,5 @@
 import {submit} from './rsvp.js'
-import {guestbook} from './wishes.js'
+import {guestbook,publicWishes} from './wishes.js'
 import http from 'node:http'
 import {fileURLToPath} from 'node:url'
 import {createReadStream} from 'node:fs'
@@ -14,6 +14,7 @@ http.createServer(async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff')
  try{
  const path=new URL(req.url,'http://localhost').pathname
+ if(path==='/api/so-loi-chuc')return await publicWishes(req,res)
  if((path==='/loi-chuc'||path==='/loi-chuc/'))return await guestbook(req,res,end)
  if(path==='/rsvp')return end(await submit(req))
  if(!['GET','HEAD'].includes(req.method))return end(405)

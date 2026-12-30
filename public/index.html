@@ -4,6 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ngọc Hà &amp; Tuấn Nghĩa · 17.01.2027</title>
 <meta name="theme-color" content="#ffdee5"><link rel="icon" href="img/rose-branch.webp">
+<link rel="stylesheet" href="/so-loi-chuc.css">
+<script defer src="/so-loi-chuc.js"></script>
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=4"><script defer src="xung-ho.js"></script><script defer src="app.js?v=18"></script>
 <link rel="stylesheet" href="motion.css?v=5"><link rel="stylesheet" href="sen.css?v=23"><script defer src="motion.js?v=14"></script>
 <link rel="stylesheet" href="invitation.css?v=11"><script defer src="invitation.js?v=12"></script><link rel="stylesheet" href="/blush.css?v=4"><link rel="stylesheet" href="/loi-ngo.css?v=4"><script defer src="/loi-ngo.js"></script></head>
@@ -146,11 +148,20 @@
 </div>
 <label for="wish">Lời chúc <span>(không bắt buộc)</span></label>
 <textarea id="wish" maxlength="600" name="note" rows="2" placeholder="Gửi đôi lời đến Nghĩa và Hà…"></textarea>
+<div id="wish-privacy">Nếu bạn viết lời chúc, tên và lời chúc sẽ hiện công khai trên thiệp. Thông tin tham dự được giữ riêng.</div>
 <button type="submit" class="btn">Gửi hồi đáp <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4" aria-hidden="true"><path d="M2 11 22 2l-8 20-4-8zM10 14 22 2"/></svg></button>
 </form>
 <p role="status" id="status"></p></div>
 <div class="kiss"><img class="portrait-rsvp" src="img/AIMGL8244.webp" width="1024" height="1536" style="height:auto" alt="Nghĩa và Hà trong trang phục cưới" loading="lazy"><img src="img/rose-branch.webp" class="flowers-rsvp" alt="" loading="lazy"><span>Nghĩa &amp; Hà</span></div>
-</section><div aria-hidden="true" class="bough twig"></div><footer id="cam-on">
+</section>
+<section id="so-loi-chuc" aria-labelledby="wish-title">
+<div class="label line">Ngọc Hà &amp; Tuấn Nghĩa</div>
+<h2 id="wish-title">Sổ lời chúc</h2>
+<div id="wish-list"></div>
+<p id="wish-info" role="status">Đang mở sổ lời chúc…</p>
+<button id="wish-more" type="button" hidden>Xem thêm lời chúc</button>
+</section>
+<div aria-hidden="true" class="bough twig"></div><footer id="cam-on">
 <div class="keepsake" aria-hidden="true"><span>N<i>H</i></span></div>
 <p>Cảm ơn bạn đã dành thời gian đọc tấm thiệp này. Nghĩa và Hà mong được gặp bạn, cùng nâng ly và lưu lại một tấm hình thật đẹp trong ngày cưới.</p>
 <div class="wedding-date"><time datetime="2027-01-17">17 · 01 · 2027</time></div>

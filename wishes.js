@@ -66,6 +66,30 @@ async function rows(offset,archive){
 }
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const date=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'})
+export async function publicWishes(req,res){
+ res.setHeader('Cache-Control','no-store')
+ res.setHeader('X-Robots-Tag','noindex')
+ res.setHeader('Content-Type','application/json; charset=utf-8')
+ if(req.method!=='GET'){res.statusCode=405;return res.end()}
+ const offset=Number(new URL(req.url,'http://localhost').searchParams.get('offset'))
+ if(!Number.isSafeInteger(offset)||offset<0||offset>5000000){res.statusCode=400;return res.end()}
+ const items=[]
+ let next=offset
+ try{
+  for(let page=0;page<4 && next!==null;page++){
+   const batch=remote?await database({page_offset:next}):hosted?null:(await localRows()).reverse().slice(next,next+51)
+   if(!Array.isArray(batch))throw Error('No guestbook')
+   for(const row of batch.slice(0,50)){
+    next++
+    if(typeof row.note!=='string'||!row.note.trim()||typeof row.name!=='string')continue
+    if(items.length===6)return res.end(JSON.stringify({items,next:next-1}))
+    items.push({name:row.name.trim(),note:row.note.trim()})
+   }
+   if(batch.length<=50)next=null
+  }
+  res.end(JSON.stringify({items,next}))
+ }catch{res.statusCode=503;res.end('{"error":"unavailable"}')}
+}
 export async function guestbook(req,res,end){
  res.setHeader('Referrer-Policy','same-origin')
  res.setHeader('Cache-Control','private, no-store')
