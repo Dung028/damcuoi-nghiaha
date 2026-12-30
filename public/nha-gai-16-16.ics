@@ -4,10 +4,10 @@ PRODID:-//Nghia Ha//Wedding//VI
 BEGIN:VEVENT
 UID:20270116-16-gai-nghia-ha@wedding.local
 DTSTAMP:20261230T120000Z
-SEQUENCE:1
+SEQUENCE:2
 DTSTART:20270116T090000Z
 SUMMARY:Nhà gái · Tuấn Nghĩa và Ngọc Hà
-LOCATION:Thôn Đại Kênh\, Thanh Lâm\, Ninh Bình
+LOCATION:Thôn Kênh\, Thanh Nghị\, Thanh Liêm\, Hà Nam
 END:VEVENT
 END:VCALENDAR
 

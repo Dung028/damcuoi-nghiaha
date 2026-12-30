@@ -296,3 +296,12 @@
 #hours button{padding:9px 7px;border:1px solid #cd9d97;border-radius:22px;font:12px "Be Vietnam Pro";color:var(--wine)}
 #hours button[aria-pressed=true],#lich .pick button[aria-pressed=true]{background:var(--wine);color:white}
 #clock[hidden]{display:none}
+
+#tiec .print .infinity {
+  position:absolute;
+  width:33%;
+  bottom:3.4%;
+  right:-10%;
+  transform:rotate(-9deg);
+  filter:drop-shadow(0 2px 2px #5a2b1729);
+}

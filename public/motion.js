@@ -135,9 +135,9 @@ function pick(slot,time=slots[slot].times[0],scroll=true){
    return button
  }))
  $('#event-info h3').textContent=day===16?'Thứ Bảy, 16.01.2027':'Chủ nhật, 17.01.2027'
- $('#event-info p').textContent=bride?'Thôn Đại Kênh, xã Thanh Lâm, tỉnh Ninh Bình':'Thôn An Bài 3, xã Phụ Dực, tỉnh Hưng Yên'
+ $('#event-info p').textContent=bride?'Thôn Kênh, xã Thanh Nghị, huyện Thanh Liêm, tỉnh Hà Nam':'Tổ dân phố số 8, thị trấn An Bài, huyện Quỳnh Phụ, tỉnh Thái Bình'
  $('#event-info .map').href=$('#'+side+' .map').href
- $('#event-info [download]').href=bride?'nha-gai-'+day+'-'+time.slice(0,2)+'.ics':'le-cuoi.ics?v=2'
+ $('#event-info [download]').href=bride?'nha-gai-'+day+'-'+time.slice(0,2)+'.ics?v=2':'le-cuoi.ics?v=3'
  $('#event-info .outline').onclick=()=>selectSide(side)
  weddingTime=Date.parse('2027-01-'+day+'T'+time+':00+07:00')
  tick()
