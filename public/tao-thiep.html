@@ -11,8 +11,9 @@ body{margin:0;display:grid;place-items:center;min-height:100svh;background:radia
 main{width:min(92%,480px);padding:38px 6% 20px;padding-inline:min(6vw,34px);background:#fffbf5;border:1px solid #cdaa72;border-radius:80px 80px 24px 24px;text-align:center;box-shadow:0 16px 50px #87314920}
 h1{font:clamp(28px,8vw,42px) 'Great Vibes',cursive;margin:0 0 20px}
 label,small{display:block;text-align:left}
-input,button,a{font:inherit;padding:12px;border:1px solid #cda99c;border-radius:14px;color:inherit}
-input{width:100%;margin:6px 0 14px;background:white}
+input,button,a,select{font:inherit;padding:12px;border:1px solid #cda99c;border-radius:14px;color:inherit}
+input,select{width:100%;margin:6px 0 14px;background:white}
+output{display:block;background:#fbe9e9;padding:14px 10px;border-radius:14px;margin-bottom:18px;font:600 21px/1.3 'Cormorant Garamond',serif}
 small{margin:0 0 18px}
 div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 button{background:#783a50;color:white;cursor:pointer}
@@ -24,19 +25,31 @@ p{min-height:1.6em;font-size:14px}
 <h1>Ngọc Hà &amp; Tuấn Nghĩa</h1>
 <label for="guest">Tên khách sau dòng “Trân trọng kính mời”</label>
 <input id="guest" maxlength="90" placeholder="Ví dụ như Anh Minh &amp; chị Lan" autocomplete="off">
+<label for="mode">Cách xưng hô trong lời mời</label>
+<select id="mode">
+<option value="">Tự chọn theo danh xưng của khách</option>
+</select>
+<output for="guest mode"></output>
 <label for="link">Link thiệp riêng</label>
 <input id="link" readonly placeholder="Nhập tên để tạo link">
 <small>Ai có link đều thấy tên khách. Hãy gửi riêng cho từng người.</small>
 <div><a target="_blank" rel="noopener">Xem thiệp</a><button disabled>Sao chép link</button></div>
 <p role="status"></p>
 </main>
+<script src="/xung-ho.js"></script>
 <script>
+const mode=document.querySelector('#mode')
+for(const [key,label] of Object.entries(loiMoi.choices)){
+  mode.add(new Option(key==='con'?'hai con chúng tôi (bố mẹ mời)':label,key))
+}
 const guest=document.querySelector('#guest'),link=document.querySelector('#link')
 const preview=document.querySelector('a'),copy=document.querySelector('button'),notice=document.querySelector('p')
 function update(){
   const name=guest.value.trim()
   const url=new URL('/',location.origin)
   url.searchParams.set('khach',name)
+  if(mode.value)url.searchParams.set('xung',mode.value)
+  document.querySelector('output').textContent=loiMoi.sentence(name,mode.value)
   link.value=name?url.href:''
   copy.disabled=!name
   if(name)preview.href=url.href
@@ -44,6 +57,7 @@ function update(){
   notice.textContent=''
 }
 guest.oninput=update
+mode.onchange=update
 window.onpageshow=update
 link.onclick=()=>link.select()
 copy.onclick=async()=>{

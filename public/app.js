@@ -2,6 +2,7 @@ const $=s=>document.querySelector(s)
 const form=$('form'), fields=form.elements
 const params=new URLSearchParams(location.search)
 const guest=params.get('khach')?.trim().slice(0,90)
+$('.invite').textContent=loiMoi.sentence(guest || '',params.get('xung'))
 if(guest){
  $('#guest').textContent='Kính mời '+guest
  $('#guest').hidden=false
