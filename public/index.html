@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#ffdee5"><link rel="icon" href="img/rose-branch.webp">
 <link rel="stylesheet" href="/so-loi-chuc.css?v=2">
 <script defer src="/so-loi-chuc.js?v=2"></script>
-<link rel="stylesheet" href="/mung-cuoi.css">
-<script defer src="/mung-cuoi.js"></script>
+<link rel="stylesheet" href="/mung-cuoi.css?v=2">
+<script defer src="/mung-cuoi.js?v=2"></script>
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=4"><script defer src="xung-ho.js"></script><script defer src="app.js?v=19"></script>
 <link rel="stylesheet" href="motion.css?v=5"><link rel="stylesheet" href="sen.css?v=24"><script defer src="motion.js?v=15"></script>
 <link rel="stylesheet" href="invitation.css?v=11"><script defer src="invitation.js?v=12"></script><link rel="stylesheet" href="/blush.css?v=5"><link rel="stylesheet" href="/loi-ngo.css?v=7"><script defer src="/loi-ngo.js"></script></head>
@@ -189,18 +189,45 @@
 <p id="wish-info" role="status">Đang mở sổ lời chúc…</p>
 <button id="wish-more" type="button" hidden>Xem thêm lời chúc</button>
 </section>
-<section id="mung-cuoi" aria-labelledby="gift-title" hidden>
+<section id="mung-cuoi" aria-labelledby="gift-title">
 <svg class="nh-watermark" viewBox="0 0 360 180" aria-hidden="true" focusable="false"><use href="#nh-emblem"/></svg>
 <div class="label line">Ngọc Hà &amp; Tuấn Nghĩa</div>
 <h2 id="gift-title">Quà mừng cưới</h2>
 <p>Cảm ơn bạn đã dành tình yêu thương cho hai đứa mình.</p>
 <details>
 <summary>
-<svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-<path d="M3 11H29V17H3ZM5 17V29H27V17M16 11V29M16 11C14 1 4 1 6 7Q7 11 16 11C18 1 28 1 26 7Q25 11 16 11Z"/>
+<svg class="gift-box" aria-hidden="true" viewBox="0 0 240 214">
+<defs>
+<linearGradient id="paperGift" x2="1" y2=".2">
+<stop stop-color="#d78989"/><stop offset=".15" stop-color="#ffd9cc"/><stop offset=".57" stop-color="#fff0df"/><stop offset="1" stop-color="#e69d9a"/>
+</linearGradient>
+<linearGradient id="giftRibbon">
+<stop stop-color="#7a263e"/><stop offset=".22" stop-color="#cd6679"/><stop offset=".44" stop-color="#f69fa3"/><stop offset=".72" stop-color="#af4761"/><stop offset="1" stop-color="#71243d"/>
+</linearGradient>
+<g id="giftLoop">
+<path fill="url(#giftRibbon)" d="M121 99C107 49 48 28 44 65C40 98 94 102 121 99Z"/>
+<path fill="#8b3248" d="M116 95C93 85 54 59 50 73S92 101 116 95Z"/>
+<path fill="url(#giftRibbon)" d="M120 95C89 94 83 124 54 129L71 134L68 148Q94 144 120 95Z"/>
+</g>
+</defs>
+<ellipse cx="120" cy="198" rx="86" ry="6" fill="#863d4a" opacity=".12"/>
+<rect x="48" y="115" width="144" height="81" rx="6" fill="url(#paperGift)" stroke="#c9876e"/>
+<rect x="105" y="115" width="30" height="81" fill="url(#giftRibbon)"/>
+<path d="M49 124H191V134L49 129Z" fill="#812535" opacity=".22"/>
+<path class="gift-heart" fill="#bd5367" d="M120 115C113 107 90 95 99 84Q109 73 120 86Q131 73 141 84C150 95 127 107 120 115"/>
+<g class="gift-lid">
+<rect x="40" y="98" width="160" height="27" rx="5" fill="url(#paperGift)" stroke="#bf8064"/>
+<rect x="103" y="98" width="34" height="27" fill="url(#giftRibbon)"/>
+<use href="#giftLoop"/><use href="#giftLoop" transform="translate(240 0) scale(-1 1)"/>
+<rect x="106" y="82" width="28" height="24" rx="9" fill="url(#giftRibbon)"/>
+</g>
 </svg><span>Mở hộp quà</span><span>Khép hộp quà</span>
 </summary>
-<div class="gift-pair">
+<div id="gift-note">
+<p>Được gặp bạn trong ngày cưới là món quà quý nhất với chúng mình.</p>
+<a href="#wish">Gửi lời chúc cho hai đứa mình</a>
+</div>
+<div class="gift-pair" hidden>
 <article data-qr="ngoc-ha">
 <small>Cô dâu</small><h3>Ngọc Hà</h3>
 <img alt="Mã QR nhận quà của Lê Thị Ngọc Hà">
@@ -212,7 +239,7 @@
 <a download="QR-Tuan-Nghia.png">Tải mã QR của Nghĩa ↓</a>
 </article>
 </div>
-<small>Vui lòng kiểm tra tên người nhận trước khi chuyển khoản.</small>
+<small hidden>Vui lòng kiểm tra tên người nhận trước khi chuyển khoản.</small>
 </details>
 </section>
 <div aria-hidden="true" class="bough twig"></div><footer id="cam-on">

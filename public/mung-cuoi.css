@@ -1,4 +1,4 @@
-#mung-cuoi[hidden]{display:none}
+#mung-cuoi [hidden]{display:none}
 #mung-cuoi{
   padding:60px 5% 86px;
   text-align:center;
@@ -8,10 +8,19 @@
 #mung-cuoi h2{margin:12px auto}
 #mung-cuoi p{font:italic 500 clamp(21px,2vw,27px)/1.45 "Loi Ngo",serif;text-wrap:balance;margin:12px auto 24px}
 #mung-cuoi summary{
-  list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
-  width:fit-content;margin:auto;padding:13px 26px;border-radius:40px;
-  background:var(--wine);color:#fff9ed;box-shadow:0 6px 16px #76334e23;
+  list-style:none;cursor:pointer;display:flex;align-items:center;flex-direction:column;
+  width:fit-content;margin:0 auto;border-radius:32px;
 }
+#mung-cuoi summary span{background:var(--wine);color:#fff9ed;padding:12px 28px;border-radius:36px;box-shadow:0 6px 16px #76334e23}
+.gift-box{width:clamp(180px,32vw,236px);height:auto;filter:drop-shadow(0 5px 6px #833e551c);overflow:visible}
+.gift-heart{transform:translateY(13px) scale(.2)}
+.gift-lid,.gift-heart{transform-origin:120px 100px;transition:transform .55s ease}
+#mung-cuoi summary:hover .gift-lid{transform:translateY(-5px)}
+#mung-cuoi details[open] .gift-lid{transform:translate(-10px,-50px) rotate(-10deg)}
+#mung-cuoi details[open] .gift-heart{transform:translateY(5px) scale(.7)}
+#gift-note{margin:26px auto 0;max-width:440px}
+#gift-note a{color:var(--wine);border-bottom:1px solid #be926a;padding-bottom:5px}
+@media(prefers-reduced-motion:reduce){.gift-lid,.gift-heart{transition:none}}
 #mung-cuoi summary::-webkit-details-marker{display:none}
 #mung-cuoi details[open] summary span:first-of-type,
 #mung-cuoi details:not([open]) summary span:last-of-type{display:none}
