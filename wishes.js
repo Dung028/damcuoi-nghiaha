@@ -1,6 +1,6 @@
 import {authorize} from './auth.js'
-import {readFile,appendFile,writeFile} from 'node:fs/promises'
-import {randomBytes,randomUUID,createHash} from 'node:crypto'
+import {readFile,appendFile} from 'node:fs/promises'
+import {randomUUID,createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 
 const file=name=>new URL(name,import.meta.url)
@@ -12,13 +12,8 @@ const token=process.env.WISH_SERVER_TOKEN?.trim()
 const remote=Boolean(url&&key&&token)
 if(remote&&!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(url))throw Error('Check project URL')
 const endpoint=remote?new URL('/rest/v1/rpc/nghia_ha_guestbook',url):null
-let password=process.env.WISH_PASSWORD?.trim()
-if(!hosted&&!password){
- const path=file('mat-khau.txt')
- try{await writeFile(path,randomBytes(15).toString('base64url'),{flag:'wx',mode:0o600})}catch(e){if(e.code!=='EEXIST')throw e}
- password=(await readFile(path,'utf8')).trim()
-}
-if(password && password.length<11)throw Error('WISH_PASSWORD must have at least 11 characters')
+const verifier=process.env.WISH_PASSWORD_HASH?.trim()
+const password=/^s1:[a-f0-9]{32}:[a-f0-9]{64}:[a-f0-9]{64}$/.test(verifier||'')?verifier:null
 const local=file('phan-hoi.jsonl')
 // Exclude the entire RSVP, including its note, from all guestbook views.
 const removedResponses=new Set(['3123bdbc84fd9565677bb6b219ae4ba8f53e2c66c43b97378030ed94dcc308c9'])

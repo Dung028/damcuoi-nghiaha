@@ -10,10 +10,10 @@ Dùng Node.js 20 trở lên, mở terminal tại thư mục có package.json, ch
 
 ## Sổ lời chúc
 
-Mở /loi-chuc bằng cách gõ trực tiếp sau tên miền. Chỉ cần mật khẩu. Phiên đăng nhập kéo dài tối đa 8 giờ hoặc đến khi đăng xuất hay khởi động lại máy chủ. Mật khẩu nằm trong mat-khau.txt cạnh server.js, tự tạo khi chạy lần đầu. Có thể đặt WISH_PASSWORD trong biến môi trường để thay thế. Dùng HTTPS khi đưa lên mạng. Không chia sẻ mật khẩu, tệp .env hoặc phan-hoi.jsonl. Chỉ chạy máy chủ Node, không phục vụ công khai cả thư mục dự án.
+Mở /loi-chuc bằng cách gõ trực tiếp sau tên miền. Chỉ cần mật khẩu. Phiên đăng nhập kéo dài tối đa 8 giờ hoặc đến khi đăng xuất hay khởi động lại máy chủ. Máy chủ đọc WISH_PASSWORD_HASH từ biến môi trường riêng. Không lưu mật khẩu gốc vào tệp. Dùng HTTPS khi đưa lên mạng. Không chia sẻ mật khẩu, tệp .env hoặc phan-hoi.jsonl. Chỉ chạy máy chủ Node, không phục vụ công khai cả thư mục dự án.
 
 ## Kết nối Supabase
 
 Máy gốc đã có tệp .env. Chạy supabase.sql trong SQL Editor của dự án hfubidtuqspvwtuseusu, sau đó tải lại /loi-chuc. Nếu thấy chữ Supabase, trang đang đọc dữ liệu trực tuyến. Khi kết nối lỗi, phản hồi mới được lưu trong phan-hoi.jsonl. Những phản hồi có submission_id được gửi lại khi mở sổ hoặc khi có phản hồi tiếp theo. Mục Bản lưu trên máy hiển thị dữ liệu dự phòng.
 
-Khi triển khai trên máy khác, dùng Node.js 22 và chuyển các giá trị NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, WISH_SERVER_TOKEN từ .env ở máy gốc vào biến môi trường riêng trên máy chủ. Tệp .env không nằm trong ZIP. WISH_SERVER_TOKEN phải khớp với mã băm trong SQL. Không đưa token, mật khẩu hay dữ liệu khách vào thư mục public. Đặt WISH_PASSWORD riêng dài tối thiểu 11 ký tự. Dùng HTTPS và ổ đĩa bền vững.
+Khi triển khai trên máy khác, dùng Node.js 22 và chuyển các giá trị NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, WISH_SERVER_TOKEN từ .env ở máy gốc vào biến môi trường riêng trên máy chủ. Tệp .env không nằm trong ZIP. WISH_SERVER_TOKEN phải khớp với mã băm trong SQL. Không đưa token, mật khẩu hay dữ liệu khách vào thư mục public. Đặt WISH_PASSWORD_HASH riêng cho từng môi trường. Dùng HTTPS và ổ đĩa bền vững.

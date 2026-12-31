@@ -1,17 +1,20 @@
-import {randomBytes,timingSafeEqual,createHash,createHmac} from 'node:crypto'
+import {randomBytes,timingSafeEqual,scrypt,createHmac} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
 
 const hosted=process.env.VERCEL==='1'
 const sessions=new Map(),attempts=new Map()
 const lifetime=8*3600
-const hash=value=>createHash('sha256').update(value).digest()
+const derive=(value,salt)=>new Promise((resolve,reject)=>{
+ scrypt(value,Buffer.from(salt,'hex'),32,{N:131072,r:8,p:1,maxmem:192*1024*1024},(err,key)=>err?reject(err):resolve(key))
+})
 setInterval(()=>{
  for(const [id,expires] of sessions)if(expires<=Date.now())sessions.delete(id)
  for(const [addr,entry] of attempts)if(entry.until<=Date.now())attempts.delete(addr)
 },60000).unref()
 
 export async function authorize(req,res,end,password,path='/loi-chuc',check=false){
- const sign=payload=>createHmac('sha256',password).update(path+':'+payload).digest('hex')
+ const [,salt,expected,sessionKey]=password.split(':')
+ const sign=payload=>createHmac('sha256',Buffer.from(sessionKey,'hex')).update(path+':'+payload).digest('hex')
  const sid=/(?:^|;\s*)wish_session=([a-f0-9]{64}(?:\.\d{13}\.[a-f0-9]{64})?)(?:;|$)/.exec(req.headers.cookie||'')?.[1]
  const render=async(status,message='')=>{
   let html=await readFile(new URL('login.html',import.meta.url),'utf8')
@@ -52,9 +55,10 @@ export async function authorize(req,res,end,password,path='/loi-chuc',check=fals
  let attempt=attempts.get(addr)
  if(!attempt||attempt.until<=Date.now())attempt={count:0,until:Date.now()+60000}
  if(attempt.count>=8)return render(429,'Bạn thử lại sau một phút nhé.')
- if(!timingSafeEqual(hash(form.get('password')||''),hash(password))){
-  attempt.count++
-  attempts.set(addr,attempt)
+ attempt.count++
+ attempts.set(addr,attempt)
+ const candidate=form.get('password')||''
+ if(!candidate||candidate.length>256||!timingSafeEqual(await derive(candidate,salt),Buffer.from(expected,'hex'))){
   return render(401,'Mật khẩu chưa đúng. Bạn nhập lại nhé.')
  }
  attempts.delete(addr)

@@ -19,11 +19,9 @@ form{margin-top:25px;text-align:left}
 label{font-weight:500;font-size:13px}
 .field{position:relative;margin:7px 0 17px}
 input,button{font:inherit;color:inherit}
-input{width:100%;font-size:16px;border:1px solid #ccb98e;border-radius:14px;padding:13px 48px 13px 16px;background:#fffdf7}
+input{width:100%;font-size:16px;border:1px solid #ccb98e;border-radius:14px;padding:13px 16px;background:#fffdf7}
 input::placeholder{font-size:14px;color:#726f61}
 button{cursor:pointer;border:0;background:none;display:flex;align-items:center;justify-content:center}
-#eye{position:absolute;inset:0 0 0 auto;width:48px}
-#eye[aria-pressed=false] .slash{display:none}
 button[type=submit]{width:100%;padding:14px;background:#193e31;color:#fff2cf;border-radius:32px;gap:12px;font-weight:500;box-shadow:0 5px 12px #193e3122}
 button[type=submit]:hover{background:#285641}
 :focus-visible{outline:2px solid #ac8239;outline-offset:2px}
@@ -37,8 +35,8 @@ p{font-size:13px;color:#992f20;margin:-5px 0 14px}
 <div class="line">17 · 01 · 2027</div>
 <form method="post" action="/loi-chuc">
 <label for="password">Mật khẩu quản trị</label>
-<div class="field"><input id="password" type="password" name="password" required autocomplete="current-password" maxlength="256" placeholder="Nhập mật khẩu">
-<button type="button" id="eye" aria-label="Hiện mật khẩu" aria-pressed="false"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/></svg></button></div>
+<div class="field"><input id="password" type="password" name="password" required autocomplete="off" maxlength="256" placeholder="Nhập mật khẩu">
+</div>
 <!--error-->
 <button type="submit">Mở sổ lời chúc <span aria-hidden="true">→</span></button>
-</form></main><script src="/book.js?v=2"></script></body></html>
+</form></main><script src="/book.js?v=3"></script></body></html>
