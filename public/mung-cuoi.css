@@ -1,3 +1,11 @@
+.gift-pair .account {border-top:1px solid #d9b6a6;padding-top:16px}
+.account .bank {font-weight:600}
+.account .owner {font-size:14px;margin:5px auto 15px;overflow-wrap:anywhere}
+.account .owner:empty {display:none}
+.account .number {display:block;font:500 20px/1.6 'Be Vietnam Pro',sans-serif;margin:6px auto 14px;user-select:all;overflow-wrap:anywhere}
+.account button {background:var(--wine);color:white;border-radius:32px;padding:12px 22px;font:500 14px 'Be Vietnam Pro',sans-serif}
+.account button:disabled {background:#f4e3df;color:#78555a;cursor:default}
+.copy-status:not(:empty) {margin-top:10px;font-size:13px}
 #mung-cuoi [hidden]{display:none}
 #mung-cuoi{
   padding:60px 5% 86px;

@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#ffdee5"><link rel="icon" href="img/rose-branch.webp">
 <link rel="stylesheet" href="/so-loi-chuc.css?v=2">
 <script defer src="/so-loi-chuc.js?v=2"></script>
-<link rel="stylesheet" href="/mung-cuoi.css?v=2">
-<script defer src="/mung-cuoi.js?v=2"></script>
+<link rel="stylesheet" href="/mung-cuoi.css?v=3">
+<script defer src="/mung-cuoi.js?v=3"></script>
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=4"><script defer src="xung-ho.js"></script><script defer src="app.js?v=19"></script>
 <link rel="stylesheet" href="motion.css?v=5"><link rel="stylesheet" href="sen.css?v=24"><script defer src="motion.js?v=15"></script>
 <link rel="stylesheet" href="invitation.css?v=11"><script defer src="invitation.js?v=12"></script><link rel="stylesheet" href="/blush.css?v=5"><link rel="stylesheet" href="/loi-ngo.css?v=7"><script defer src="/loi-ngo.js"></script><link rel="stylesheet" href="/net-mem.css"></head>
@@ -223,23 +223,30 @@
 </g>
 </svg><span>Mở hộp quà</span><span>Khép hộp quà</span>
 </summary>
-<div id="gift-note">
-<p>Được gặp bạn trong ngày cưới là món quà quý nhất với chúng mình.</p>
-<a href="#wish">Gửi lời chúc cho hai đứa mình</a>
-</div>
-<div class="gift-pair" hidden>
+<div class="gift-pair">
 <article data-qr="ngoc-ha">
 <small>Cô dâu</small><h3>Ngọc Hà</h3>
-<img alt="Mã QR nhận quà của Lê Thị Ngọc Hà">
-<a download="QR-Ngoc-Ha.png">Tải mã QR của Hà ↓</a>
+<img hidden alt="Mã QR nhận quà của Lê Thị Ngọc Hà">
+<a hidden download="QR-Ngoc-Ha.png">Tải mã QR của Hà ↓</a>
 </article>
 <article data-qr="tuan-nghia">
 <small>Chú rể</small><h3>Tuấn Nghĩa</h3>
-<img alt="Mã QR nhận quà của Nguyễn Tuấn Nghĩa">
-<a download="QR-Tuan-Nghia.png">Tải mã QR của Nghĩa ↓</a>
+<img hidden alt="Mã QR nhận quà của Nguyễn Tuấn Nghĩa">
+<a hidden download="QR-Tuan-Nghia.png">Tải mã QR của Nghĩa ↓</a>
 </article>
 </div>
 <small hidden>Vui lòng kiểm tra tên người nhận trước khi chuyển khoản.</small>
+<div id="gift-note"><a href="#wish">Gửi lời chúc cho hai đứa mình</a></div>
+<template id="account-template">
+<div class="account">
+<div class="bank"></div>
+<div class="owner"></div>
+<small>Số tài khoản</small>
+<strong class="number">Đang cập nhật</strong>
+<button type="button" disabled>Sao chép STK</button>
+<div class="copy-status" role="status"></div>
+</div>
+</template>
 </details>
 </section>
 <div aria-hidden="true" class="bough twig"></div><footer id="cam-on">
