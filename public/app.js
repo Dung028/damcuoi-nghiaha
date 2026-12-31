@@ -21,7 +21,7 @@ fields.party.onchange=()=>{
  $('#people').hidden=fields.count.disabled=skip
 }
 selectSide(params.get('nha')==='gai'?'gai':'trai')
-let weddingTime=Date.parse('2027-01-17T11:30:00+07:00')
+let weddingTime=Date.parse('2027-01-17T11:00:00+07:00')
 function tick(){
  const left=Math.floor((weddingTime-Date.now())/1000)
  $('#clock').hidden=left<=0

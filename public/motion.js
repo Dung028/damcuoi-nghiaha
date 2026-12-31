@@ -120,7 +120,7 @@ for(let i=1;i<=31;i++){
 const slots={
  sat:{day:16,side:'gai',times:['10:00','15:00','16:00','17:00','18:00']},
  early:{day:17,side:'gai',times:['07:00']},
- main:{day:17,side:'trai',times:['11:30']}
+ main:{day:17,side:'trai',times:['11:00']}
 }
 let customSchedule
 function pick(slot,time=slots[slot].times[0],scroll=true){
@@ -139,9 +139,9 @@ function pick(slot,time=slots[slot].times[0],scroll=true){
    return button
  }))
  $('#event-info h3').textContent=day===16?'Thứ Bảy, 16.01.2027':'Chủ nhật, 17.01.2027'
- $('#event-info p').textContent=bride?'Thôn Kênh, xã Thanh Nghị, huyện Thanh Liêm, tỉnh Hà Nam':'Tổ dân phố số 8, thị trấn An Bài, huyện Quỳnh Phụ, tỉnh Thái Bình'
+ $('#event-info p').textContent=bride?'Thôn Kênh, xã Thanh Nghị, huyện Thanh Liêm, tỉnh Hà Nam':'Số 22 ngõ 42 đường Đỗ Nhân An, thị trấn An Bài, huyện Quỳnh Phụ, tỉnh Thái Bình'
  $('#event-info .map').href=$('#'+side+' .map').href
- $('#event-info [download]').href=bride?'nha-gai-'+day+'-'+time.slice(0,2)+'.ics?v=2':'le-cuoi.ics?v=3'
+ $('#event-info [download]').href=bride?'nha-gai-'+day+'-'+time.slice(0,2)+'.ics?v=3':'le-cuoi.ics?v=4'
  if(customSchedule)customSchedule({slot,side,time,day})
  $('#event-info .outline').onclick=()=>selectSide(side)
  weddingTime=Date.parse('2027-01-'+day+'T'+time+':00+07:00')

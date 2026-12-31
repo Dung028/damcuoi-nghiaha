@@ -10,14 +10,14 @@ export const groups=[
  ]],
  ['Nhà trai',[
  ['locale','Địa điểm ngắn ở đầu thiệp','Tư gia nhà trai · Quỳnh Phụ, Thái Bình'],
- ['trai','Địa chỉ đầy đủ','Tổ dân phố số 8, thị trấn An Bài, huyện Quỳnh Phụ, tỉnh Thái Bình',260],
- ['traiMap','Link Google Maps (để trống để tìm theo địa chỉ)','','url'],
+ ['trai','Địa chỉ đầy đủ','Số 22 ngõ 42 đường Đỗ Nhân An, thị trấn An Bài, huyện Quỳnh Phụ, tỉnh Thái Bình',260],
+ ['traiMap','Link Google Maps (để trống để tìm theo địa chỉ)','https://www.google.com/maps/search/?api=1&query=20.642044,106.424968','url'],
  ['traiParty','Lựa chọn khi xác nhận','Tiệc nhà trai · Thái Bình'],
- ['main','Giờ ngày 17/01','11:30','time']
+ ['main','Giờ ngày 17/01','11:00','time']
  ]],
  ['Nhà gái',[
  ['gai','Địa chỉ đầy đủ','Thôn Kênh, xã Thanh Nghị, huyện Thanh Liêm, tỉnh Hà Nam',260],
- ['gaiMap','Link Google Maps (để trống để tìm theo địa chỉ)','','url'],
+ ['gaiMap','Link Google Maps (để trống để tìm theo địa chỉ)','https://www.google.com/maps/search/?api=1&query=20.4194486,105.9121538','url'],
  ['gaiParty','Lựa chọn khi xác nhận','Tiệc nhà gái · Hà Nam'],
  ['sat','Giờ ngày 16/01 (HH:MM, cách nhau bằng dấu phẩy)','10:00, 15:00, 16:00, 17:00, 18:00','times'],
  ['early','Giờ ngày 17/01','07:00','time']
@@ -41,7 +41,7 @@ export function validate(data){
  for(const [key,label,initial,type] of fields){
   const value=data?.[key]?.trim?.()
   const time=/^(?:[01]\d|2[0-3]):[0-5]\d$/
-  if(typeof value!=='string'||(!value&&initial)||value.length>(typeof type==='number'?type:type==='url'?1000:110)||
+  if(typeof value!=='string'||(!value&&initial&&type!=='url')||value.length>(typeof type==='number'?type:type==='url'?1000:110)||
     type==='time'&&!time.test(value)||type==='times'&&!value.split(',').every(v=>time.test(v.trim()))||
     type==='digits'&&value&&!/^\d{4,34}$/.test(value)||
     type==='url'&&value&&!/^https:\/\/(?:(?:www\.|maps\.)?google\.(?:com|com\.vn)|maps\.app\.goo\.gl|goo\.gl)\/\S+$/i.test(value))throw Error('Kiểm tra lại mục '+label)

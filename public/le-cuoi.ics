@@ -4,11 +4,13 @@ PRODID:-//Nghia Ha//Wedding//VI
 BEGIN:VEVENT
 UID:20270117-nghia-ha@wedding.local
 DTSTAMP:20261230T120000Z
-SEQUENCE:2
-DTSTART:20270117T043000Z
+SEQUENCE:3
+DTSTART:20270117T040000Z
 SUMMARY:Lễ thành hôn Tuấn Nghĩa và Ngọc Hà
-LOCATION:Tổ dân phố số 8\, Thị trấn An Bài\,
-  Quỳnh Phụ\, Thái Bình
+LOCATION:Số 22 ngõ 42 đường Đỗ Nhân An\,
+  thị trấn An Bài\,
+  huyện Quỳnh Phụ\, tỉnh Thái Bình
+GEO:20.642044;106.424968
 END:VEVENT
 END:VCALENDAR
 

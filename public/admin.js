@@ -21,7 +21,7 @@ try{
    if(type==='digits')input.inputMode='numeric'
    if(typeof type==='number')input.rows=type>300?4:2
    input.maxLength=typeof type==='number'?type:type==='url'?1000:110
-   input.required=!!initial
+   input.required=!!initial&&type!=='url'
    input.value=data.content[key]
    input.oninvalid=()=>section.open=true
    row.append(input)

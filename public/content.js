@@ -34,7 +34,7 @@ if(content?.main){
   const address=content[side].replace(/([\\,;])/g,'\\$1').replace(/\r?\n/g,'\\n')
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nghia Ha//Wedding//VI','BEGIN:VEVENT',
    'UID:'+slot+'-'+stamp(start)+'@nghia-ha.local','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),
-   'SUMMARY:Đám cưới Tuấn Nghĩa và Ngọc Hà','LOCATION:'+address,'END:VEVENT','END:VCALENDAR','']
+   'SUMMARY:Đám cưới Tuấn Nghĩa và Ngọc Hà','LOCATION:'+address,...(content[side+'Map']===defaults[side+'Map']?['GEO:'+new URL(defaults[side+'Map']).searchParams.get('query').replace(',',';')]:[]),'END:VEVENT','END:VCALENDAR','']
   if(calendar)URL.revokeObjectURL(calendar)
   calendar=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}))
   const link=$('#event-info [download]')
