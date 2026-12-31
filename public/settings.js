@@ -35,7 +35,7 @@ export const groups=[
  ]]
 ]
 export const fields=groups.flatMap(g=>g[1])
-export const defaults=Object.fromEntries(fields.map(([k,,v])=>[k,v]))
+export const defaults={...Object.fromEntries(fields.map(([k,,v])=>[k,v])),qr0:"",qr1:""}
 export function validate(data){
  const result={}
  for(const [key,label,initial,type] of fields){
@@ -48,6 +48,9 @@ export function validate(data){
   result[key]=value
  }
  for(const i of [0,1]){
+  const qr=data['qr'+i]??''
+  if(typeof qr!=='string'||qr.length>540000||qr&&(!qr.startsWith('data:image/png;base64,iVBORw0KGgo')||!/^[A-Za-z0-9+/]+={0,2}$/.test(qr.slice(22))))throw Error('Ảnh QR không hợp lệ.')
+  result['qr'+i]=qr
   const count=['owner','bank','number'].filter(k=>result[k+i]).length
   if(count&&count!==3)throw Error('Điền đủ ngân hàng, chủ tài khoản và số tài khoản của '+(i?'Tuấn Nghĩa':'Ngọc Hà')+' hoặc để trống cả ba.')
  }

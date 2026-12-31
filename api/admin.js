@@ -28,7 +28,7 @@ export default async function admin(req,res){
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('Referrer-Policy','same-origin')
  res.setHeader('X-Robots-Tag','noindex')
- res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'")
+ res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'")
  const query=new URL(req.url,'http://localhost').searchParams
  const json=(status,value)=>{res.setHeader('Content-Type','application/json; charset=utf-8');end(status,JSON.stringify(value))}
  try{
@@ -44,10 +44,11 @@ export default async function admin(req,res){
    if(data===undefined){
     data=''
     req.setEncoding('utf8')
-    for await(const chunk of req){data+=chunk;if(data.length>16000)return end(413)}
+    for await(const chunk of req){data+=chunk;if(data.length>1140000)return end(413)}
    }
    if(typeof data==='string')data=JSON.parse(data)
    if(!Number.isSafeInteger(data?.revision))return end(400)
+   if(![0,1].every(i=>typeof data.content?.['qr'+i]==='string'))return json(400,{error:'Hãy tải lại trang quản trị để cập nhật hộp quà.'})
    let changes
    try{changes=validate(data.content)}catch(e){return json(400,{error:e.message})}
    const state=await store({changes,expected:data.revision})

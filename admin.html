@@ -1,11 +1,12 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quản trị thiệp · Ngọc Hà & Tuấn Nghĩa</title>
-<link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/dashboard.css">
+<link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/dashboard.css?v=2">
 <body>
 <aside>
 <div class="brand"><strong>Ngọc Hà &amp; Tuấn&nbsp;Nghĩa</strong><small>17 · 01 · 2027</small></div>
 <nav aria-label="Quản trị thiệp">
 <a href="#thiep"><svg viewBox="0 0 24 24"><path d="M14 5H4v16h16V11M9 15l1-4L19 2l3 3-9 9z"/></svg>Sửa thiệp</a>
+<a href="#hop-qua"><svg viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7C2 7 5-4 12 7C19-4 22 7 12 7Z"/></svg>Hộp quà</a>
 <a href="#tao-link"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/></svg>Tạo link</a>
 <a href="#khach"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/></svg>Khách mời</a>
 <a href="#hoi-dap"><svg viewBox="0 0 24 24"><path d="M3 4h18v14H9l-6 4zM8 9h8m-8 4h5"/></svg>Hồi đáp</a>
@@ -19,10 +20,19 @@
 <p id="setup" hidden>Chưa kết nối được Supabase. Bạn đang xem nội dung mặc định. Nếu chưa thiết lập, sao chép <a href="/admin?setup" target="_blank">admin.sql</a> vào <a href="https://supabase.com/dashboard/project/hfubidtuqspvwtuseusu/sql/new" target="_blank">SQL Editor</a>, bấm Run rồi tải lại trang.<br><button id="copy" type="button">Sao chép SQL</button></p>
 <form id="edit"><div id="groups"></div><footer><output role="status">Đang tải…</output><button disabled>Lưu thay đổi</button></footer></form>
 </section>
+<section id="hop-qua" hidden>
+<h1>Hộp quà mừng cưới</h1>
+<p>Chọn mã nhận tiền riêng cho từng người. Kiểm tra tên người nhận bằng ứng dụng ngân hàng trước khi lưu. Ảnh và thông tin đã lưu sẽ hiện công khai trên thiệp.</p>
+<p id="gift-offline" hidden>Chưa kết nối được Supabase. Bạn có thể xem thử ảnh tại đây. Để lưu lên thiệp, hãy <a href="#thiep">thiết lập Supabase</a> trước khi chọn ảnh chính thức.</p>
+<form id="gifts">
+<div id="accounts"></div>
+<div id="gift-text"></div>
+<footer><output role="status">Đang tải…</output><button disabled>Lưu hộp quà</button></footer>
+</form></section>
 <section id="tao-link" hidden><h1>Tạo link cá nhân</h1><iframe title="Tạo link cá nhân" data-src="/tao-thiep.html"></iframe></section>
 <section id="khach" hidden><h1>Danh sách khách mời</h1><iframe title="Danh sách khách mời" data-src="/danh-sach.html"></iframe></section>
 <section id="hoi-dap" hidden><h1>Hồi đáp &amp; lời chúc</h1>
 <div class="bar"><span id="info" role="status"></span><button id="reload">Làm mới</button></div>
 <div id="responses"></div>
 <div class="bar"><button id="prev">← Mới hơn</button><span id="page"></span><button id="next">Cũ hơn →</button></div></section>
-</main><script type="module" src="/admin.js?v=2"></script></body></html>
+</main><script type="module" src="/admin.js?v=3"></script></body></html>

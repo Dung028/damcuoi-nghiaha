@@ -34,8 +34,25 @@ iframe{width:100%;border:none;display:block;height:380px}
  aside{position:sticky;top:0;width:auto;z-index:2;padding:10px 10px 8px;display:grid;grid-template-columns:1fr auto;overflow:visible}
  .brand{margin:0;text-align:left}.brand strong{font-size:clamp(18px,5vw,25px)}.brand small{display:none}
  .tools{margin:0;padding:0;font-size:11px;gap:7px}.tools button{padding:6px}
- nav{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:8px}
- nav a{flex-direction:column;padding:7px 0;font-size:clamp(10px,3vw,13px);gap:3px}
+ nav{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:8px}
+ nav a{flex-direction:column;padding:7px 0;font-size:clamp(9px,2.8vw,13px);gap:3px}
  svg{width:18px}main{margin:0;padding:22px 12px}h1{margin-bottom:16px}footer,.bar{font-size:13px}
  footer button{padding:10px 13px;white-space:nowrap}input,textarea,summary{scroll-margin-top:135px}
 }
+
+#accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:18px}
+#accounts article{margin:0;min-width:0}
+#accounts h2{text-align:center;color:#78314a;font:600 32px 'Cormorant Garamond',serif}
+#accounts h2 small{display:block;font:12px 'Be Vietnam Pro',sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.qr-preview{display:grid;place-items:center;background:#fff7f4;border:1px dashed #d6aba8;border-radius:14px;margin:15px auto;padding:10px;min-height:208px;text-align:center}
+.qr-preview img{max-width:100%;max-height:280px;object-fit:contain;background:white}
+.qr-preview img:not([hidden])+span{display:none}
+#accounts input[hidden]{display:none}
+#accounts button.choose{background:#813d54;color:white;margin-right:8px;padding:10px 16px}
+#accounts br+button{display:block}
+#accounts br+button[hidden]{display:none}
+#accounts button{font-size:13px;padding:6px 12px;margin:8px 0}
+#accounts output{display:block;font-size:13px}
+#accounts label{margin-top:12px}
+#gift-offline{background:#ffeadc;padding:14px;border-radius:14px}
+#gift-text{margin-bottom:12px}

@@ -22,6 +22,22 @@
     button.setAttribute('aria-label','Sao chép STK của '+card.querySelector('h3').textContent)
     settings.then(data=>{
       const bank=data['bank'+i],owner=data['owner'+i],number=data['number'+i]
+      const qr=data['qr'+i]
+      if(qr){
+        const img=card.querySelector('img'),link=card.querySelector('a')
+        img.onload=()=>{
+          img.hidden=link.hidden=false
+          link.href=qr
+          section.querySelector('details > small').hidden=false
+          if(!number)account.hidden=true
+        }
+        img.src=qr
+      }
+      if(!qr&&!number&&(data.qr0||data.qr1||data.number0||data.number1)){
+        card.hidden=true
+        card.parentElement.style.gridTemplateColumns='minmax(0,340px)'
+        card.parentElement.style.justifyContent='center'
+      }
       if(bank&&owner&&number){
         section.querySelector('details > small').hidden=false
         account.querySelector('.bank').textContent=bank
