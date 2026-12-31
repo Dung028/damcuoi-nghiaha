@@ -62,8 +62,8 @@ body.lock button[type=submit]:hover{background:#603343}
 #xac-nhan .reply-flowers{top:-16px;left:-2%;width:min(33vw,215px);transform:rotate(10deg)}
 .flowers-rsvp{width:58%;right:-18%;bottom:12%;scale:-1 1;rotate:-17deg}
 .keepsake:after{transform:rotate(172deg)}
-#cam-on .meadow{margin-top:clamp(-105px,-8vw,-36px);margin-bottom:-3vw;width:min(102%,1580px)}
-@media(max-width:600px){.lotus{width:143%;left:-21.5%}#cam-on .meadow{margin-top:-3vw}}
+#cam-on .meadow{margin-top:clamp(-170px,-11vw,-36px);margin-bottom:-1vw;width:101%;display:block}
+@media(max-width:600px){.lotus{width:143%;left:-21.5%}#cam-on .meadow{margin-top:-1vw;width:110%}}
 .keepsake:after{right:-55%;top:-19%;transform:rotate(143deg)} .keepsake:before{bottom:-16%;left:-61%}
 /* Rose satin with independent foreground branches */
 .silk{
