@@ -1,6 +1,6 @@
 import {authorize} from './auth.js'
 import {readFile,appendFile,writeFile} from 'node:fs/promises'
-import {randomBytes,randomUUID} from 'node:crypto'
+import {randomBytes,randomUUID,createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 
 const file=name=>new URL(name,import.meta.url)
@@ -20,13 +20,21 @@ if(!hosted&&!password){
 }
 if(password && password.length<12)throw Error('WISH_PASSWORD must have at least 12 characters')
 const local=file('phan-hoi.jsonl')
+// Soft-delete specific notes without removing the guest's attendance response.
+const removedNotes=new Set(['3123bdbc84fd9565677bb6b219ae4ba8f53e2c66c43b97378030ed94dcc308c9'])
+function visibleRow(row){
+ if(!row.note)return row
+ const key=JSON.stringify([Date.parse(row.time),row.name.trim(),row.note.trim()])
+ return removedNotes.has(createHash('sha256').update(key).digest('hex'))?{...row,note:''}:row
+}
 async function database(payload){
  const response=await fetch(endpoint,{headers:{apikey:key,'x-wish-token':token,'Content-Type':'application/json'},method:'POST',body:JSON.stringify(payload),signal:AbortSignal.timeout(6500),redirect:'error'})
  if(!response.ok)throw Error('Supabase '+response.status)
- return response.json()
+ const result=await response.json()
+ return Array.isArray(result)?result.map(visibleRow):result
 }
 async function localRows(){
- try{return (await readFile(local,'utf8')).split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line))}
+ try{return (await readFile(local,'utf8')).split(/\r?\n/).filter(Boolean).map(line=>visibleRow(JSON.parse(line)))}
  catch(e){if(e.code==='ENOENT')return [];throw e}
 }
 let syncing

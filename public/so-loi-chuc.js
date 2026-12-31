@@ -22,7 +22,7 @@
         list.append(card)
       }
       next=page.next
-      info.textContent=list.children.length?'':next===null?'Hãy gửi lời chúc đầu tiên cho Nghĩa và Hà nhé!':''
+      info.textContent=list.children.length?'':next===null?'Bạn có thể gửi lời chúc cho Nghĩa và Hà ở phần trên.':''
       more.hidden=next===null
       more.textContent='Xem thêm lời chúc'
       more.onclick=()=>load()

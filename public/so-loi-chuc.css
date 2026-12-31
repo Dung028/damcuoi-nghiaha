@@ -39,3 +39,13 @@
 #wish-info:empty {display:none}
 #wish-more {margin-top:26px;padding:12px 22px;border-radius:30px;background:var(--wine);color:white}
 #wish-more[hidden]{display:none}
+
+#so-loi-chuc {overflow:hidden}
+#wish-list {justify-content:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),335px))}
+#wish-list article:only-child {width:100%;margin:auto}
+#wish-list article {border-radius:26px 6px;padding:20px 18px;background:#fffcf7e6}
+#wish-list article:before {display:block;line-height:1}
+#wish-list strong {margin-top:12px}
+#so-loi-chuc:has(#wish-list:empty) {padding-block:46px 52px;--mark-y:50%;--mark-size:min(78vw,385px)}
+#so-loi-chuc:has(#wish-list:empty) h2 {margin-bottom:12px}
+#wish-info {max-width:25em;text-wrap:balance}
