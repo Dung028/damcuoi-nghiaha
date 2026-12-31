@@ -2,7 +2,7 @@ export const groups=[
  ['Lời mời',[
  ['title','Tiêu đề lời ngỏ','Mình về chung nhà'],
  ['intro','Lời ngỏ','Từ nay, mỗi lần nói “về nhà”, chúng mình sẽ cùng nghĩ đến một nơi. Và trong ngày đầu tiên của hành trình ấy, chúng mình mong được nhìn thấy những gương mặt thân quen giữa hai bên gia đình.',400],
- ['sign','Lời hẹn','Hẹn gặp bạn trong ngày vui của chúng mình.'],
+ ['sign','Lời hẹn','Hẹn gặp bạn trong ngày vui của chúng mình!'],
  ['invite','Tiêu đề lời mời','Trân trọng kính mời'],
  ['parents1','Phụ mẫu nhà trai','Mẹ Nguyễn Thị Nhịp',180],
  ['parents2','Phụ mẫu nhà gái','Bố Lê Hoài Sơn\nMẹ Trần Thị Quý',180],
