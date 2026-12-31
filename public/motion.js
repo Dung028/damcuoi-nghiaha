@@ -51,7 +51,25 @@ function paint(){
  })
  $('#frame').textContent=String(slide+1).padStart(2,'0')+' / 15'
 }
-function move(n){slide=(slide+n+15)%15;paint();autoAt=Date.now()+7500}
+function move(n,automatic=false){
+ slide=(slide+n+cards.length)%cards.length
+ paint()
+ autoAt=Date.now()+(automatic?3500:7500)
+}
+let albumTimer
+new IntersectionObserver(([entry])=>{
+ clearInterval(albumTimer)
+ if(!entry.isIntersecting)return
+ autoAt=Date.now()+3500
+ albumTimer=setInterval(()=>{
+  if(document.hidden||paused||dialog.open||down!==undefined||grid.matches(':has(:focus-visible)')){
+   autoAt=Date.now()+3500
+   return
+  }
+  if(Date.now()>=autoAt)move(1,true)
+ },250)
+},{threshold:0}).observe(grid)
+dialog.addEventListener('close',()=>{autoAt=Date.now()+7500})
 $('#back').onclick=()=>move(-1)
 $('#forward').onclick=()=>move(1)
 cards.forEach((card,i)=>{
@@ -104,6 +122,7 @@ const slots={
  early:{day:17,side:'gai',times:['07:00']},
  main:{day:17,side:'trai',times:['11:30']}
 }
+let customSchedule
 function pick(slot,time=slots[slot].times[0],scroll=true){
  const {day,side,times}=slots[slot]
  const bride=side==='gai'
@@ -123,6 +142,7 @@ function pick(slot,time=slots[slot].times[0],scroll=true){
  $('#event-info p').textContent=bride?'Thôn Kênh, xã Thanh Nghị, huyện Thanh Liêm, tỉnh Hà Nam':'Tổ dân phố số 8, thị trấn An Bài, huyện Quỳnh Phụ, tỉnh Thái Bình'
  $('#event-info .map').href=$('#'+side+' .map').href
  $('#event-info [download]').href=bride?'nha-gai-'+day+'-'+time.slice(0,2)+'.ics?v=2':'le-cuoi.ics?v=3'
+ if(customSchedule)customSchedule({slot,side,time,day})
  $('#event-info .outline').onclick=()=>selectSide(side)
  weddingTime=Date.parse('2027-01-'+day+'T'+time+':00+07:00')
  tick()

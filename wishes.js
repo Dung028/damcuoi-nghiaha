@@ -119,3 +119,5 @@ export async function guestbook(req,res,end){
  const html=await readFile(file('guestbook.html'),'utf8')
  end(200,html.replace('<!--source-->',hosted?'Supabase':remote?(archive?'Bản lưu trên máy · <a href="?p=1">Xem Supabase</a>':online?'Supabase · <a href="?local=1">Xem bản lưu trên máy</a>':'Chưa kết nối Supabase · Đang lưu trên máy'):'Đang lưu trên máy').replace('<!--nav-->',nav).replace('<!--cards-->',()=>cards||'<div class="empty"><img src="/img/flower.webp" alt=""><h2>Chưa có hồi đáp</h2><p>Lời chúc và xác nhận tham dự của khách sẽ hiện ở đây.</p></div>'))
 }
+
+export {password}

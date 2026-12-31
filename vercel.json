@@ -2,6 +2,9 @@
   "functions": {
     "api/loi-chuc.js": {
       "includeFiles": "{login,guestbook}.html"
+    },
+    "api/admin.js": {
+      "includeFiles": "{admin.html,login.html,admin.sql}"
     }
   },
   "rewrites": [
@@ -12,6 +15,10 @@
     {
       "source": "/rsvp",
       "destination": "/api/rsvp"
+    },
+    {
+      "source": "/admin",
+      "destination": "/api/admin"
     }
   ]
 }

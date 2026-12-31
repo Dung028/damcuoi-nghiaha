@@ -10,31 +10,33 @@ setInterval(()=>{
  for(const [addr,entry] of attempts)if(entry.until<=Date.now())attempts.delete(addr)
 },60000).unref()
 
-export async function authorize(req,res,end,password){
- const sign=payload=>createHmac('sha256',password).update('guestbook:'+payload).digest('hex')
+export async function authorize(req,res,end,password,path='/loi-chuc',check=false){
+ const sign=payload=>createHmac('sha256',password).update(path+':'+payload).digest('hex')
  const sid=/(?:^|;\s*)wish_session=([a-f0-9]{64}(?:\.\d{13}\.[a-f0-9]{64})?)(?:;|$)/.exec(req.headers.cookie||'')?.[1]
  const render=async(status,message='')=>{
-  const html=await readFile(new URL('login.html',import.meta.url),'utf8')
+  let html=await readFile(new URL('login.html',import.meta.url),'utf8')
+  if(path==='/admin')html=html.replaceAll('/loi-chuc',path).replace('Mở sổ lời chúc','Đăng nhập').replace(/Sổ lời chúc/gi,'Quản trị thiệp')
   res.setHeader('Content-Type','text/html; charset=utf-8')
   end(status,html.replace('<!--error-->',message?'<p role="alert">'+message+'</p>':''))
   return false
  }
- if(req.method==='GET'){
+ if(req.method==='GET'||check){
   if(hosted&&sid){
    const [nonce,expiry,signature]=sid.split('.')
    if(Number(expiry)>Date.now()&&timingSafeEqual(Buffer.from(signature),Buffer.from(sign(nonce+'.'+expiry))))return true
   }else if(sessions.get(sid)>Date.now())return true
+  if(check){end(401);return false}
   return render(200)
  }
  if(req.method!=='POST'||!req.headers['content-type']?.startsWith('application/x-www-form-urlencoded')||
    (req.headers['sec-fetch-site']&&!['none','same-origin'].includes(req.headers['sec-fetch-site']))||
-   (req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host)){
+   (req.headers.origin&&req.headers.origin!=='https://'+req.headers.host&&req.headers.origin!=='http://'+req.headers.host)){
   end(403);return false
  }
  const redirect=id=>{
   const secure=hosted||req.socket?.encrypted||req.headers['x-forwarded-proto']==='https'||!['127.0.0.1','localhost','[::1]'].includes(new URL('http://'+req.headers.host).hostname)
-  res.setHeader('Set-Cookie','wish_session='+id+'; Path=/loi-chuc; HttpOnly; SameSite=Strict; Max-Age='+(id?lifetime:0)+(secure?'; Secure':''))
-  res.setHeader('Location','/loi-chuc')
+  res.setHeader('Set-Cookie','wish_session='+id+'; Path='+path+'; HttpOnly; SameSite=Strict; Max-Age='+(id?lifetime:0)+(secure?'; Secure':''))
+  res.setHeader('Location',path)
   end(303)
   return false
  }
