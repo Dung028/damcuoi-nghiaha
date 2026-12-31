@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+body{margin:0;background:#faf6f3;color:#503541;font:15px/1.6 'Be Vietnam Pro',sans-serif}
+aside{position:fixed;inset:0 auto 0 0;width:248px;background:#562239;color:white;padding:38px 18px 22px;display:flex;flex-direction:column;overflow:auto}
+.brand{text-align:center;margin:0 0 38px;color:#ffe1cf}
+.brand strong{display:block;font:25px/1.6 'Great Vibes',cursive}
+.brand small{letter-spacing:.25em;font-size:11px}
+nav{display:grid;gap:6px}aside a{color:inherit;text-decoration:none}
+nav a{display:flex;align-items:center;gap:14px;padding:14px;border-radius:12px}
+nav a:hover{background:#ffffff18}nav a[aria-current]{background:#ffe2df;color:#672942;font-weight:600}
+svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.tools,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tools{margin-top:auto;padding:16px 4px 0;font-size:13px}
+.tools button{color:inherit;background:transparent;padding:7px 10px;border-color:#ffffff52}
+main{margin-left:248px;padding:clamp(22px,4vw,56px)}
+section{max-width:940px;margin:auto}
+h1{font:600 clamp(34px,4vw,52px)/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 24px;color:#733049}
+h2{font:600 23px Georgia,serif;margin:0}
+section>p{max-width:740px;color:#795963}
+details,article{background:#fffdfb;margin:14px 0;border:1px solid #ead4d2;border-radius:18px;padding:18px clamp(14px,3vw,26px)}
+summary{cursor:pointer;font-weight:600;color:#78314a}
+label{display:block;margin-top:18px;font-size:14px}
+input,textarea,button{font:inherit;padding:10px 14px;border:1px solid #dfc3bd;border-radius:10px;color:inherit}
+input,textarea{display:block;width:100%;margin-top:5px;resize:vertical;font-size:16px}
+input:disabled,textarea:disabled{color:#65535c;background:#f8f4f1;opacity:1}
+button{cursor:pointer;background:white}
+footer{position:sticky;bottom:0;background:#faf6f3;padding:14px 0;border-top:1px solid #dfc3bd}
+footer button,#reload{border-radius:30px;background:#813d54;color:white;padding:12px 20px}
+button:disabled{opacity:.5;cursor:default}
+output,#info,main a{color:#84384b}
+#setup{padding:16px;background:#ffeadc;border-radius:15px;font-size:14px}#copy{margin-top:10px}
+iframe{width:100%;border:none;display:block;height:380px}
+#tao-link{max-width:660px}article{overflow-wrap:anywhere}article p{white-space:pre-line}article small{color:#8c5866}
+@media(max-width:800px){
+ aside{position:sticky;top:0;width:auto;z-index:2;padding:10px 10px 8px;display:grid;grid-template-columns:1fr auto;overflow:visible}
+ .brand{margin:0;text-align:left}.brand strong{font-size:clamp(18px,5vw,25px)}.brand small{display:none}
+ .tools{margin:0;padding:0;font-size:11px;gap:7px}.tools button{padding:6px}
+ nav{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:8px}
+ nav a{flex-direction:column;padding:7px 0;font-size:clamp(10px,3vw,13px);gap:3px}
+ svg{width:18px}main{margin:0;padding:22px 12px}h1{margin-bottom:16px}footer,.bar{font-size:13px}
+ footer button{padding:10px 13px;white-space:nowrap}input,textarea,summary{scroll-margin-top:135px}
+}

@@ -1,21 +1,28 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quản trị thiệp · Ngọc Hà & Tuấn Nghĩa</title>
-<link rel="stylesheet" href="/fonts.css">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#fcf5f1;color:#573940;font:15px/1.6 'Be Vietnam Pro',sans-serif}
-main{max-width:870px;margin:auto;padding:24px 16px}nav,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-nav form{margin-left:auto}a,summary,h1{color:#833d55}a{text-underline-offset:4px}
-h1{font:400 clamp(38px,6vw,56px) Georgia,serif;margin:28px 0 0}
-details{background:#fffdfb;margin:12px 0;border:1px solid #ead4d2;border-radius:18px;padding:16px 22px}
-summary{cursor:pointer;font:22px Georgia,serif}label{display:block;margin-top:16px}
-input,textarea,button{font:inherit;padding:10px 14px;border:1px solid #dfc3bd;border-radius:10px;color:inherit}
-input,textarea{display:block;width:100%;margin-top:5px;resize:vertical}button{cursor:pointer;background:#fff}
-footer{position:sticky;bottom:0;background:#fcf5f1;padding:14px 0;border-top:1px solid #dfc3bd}
-footer button{border-radius:30px;background:#813d54;color:white;padding:12px 24px}button:disabled{opacity:.55}
-output{flex:1;min-width:160px;color:#84384b}#setup{padding:15px;background:#ffe7d8;border-radius:15px}
-</style><main><nav><a href="/" target="_blank" rel="noopener">Xem thiệp ↗</a><a href="/loi-chuc">Sổ hồi đáp</a>
-<form method="post" action="/admin"><button name="logout">Đăng xuất</button></form></nav>
-<h1>Chỉnh sửa thiệp</h1><p>Ngọc Hà &amp; Tuấn Nghĩa · 17.01.2027</p>
-<p>Nội dung đã lưu sẽ hiện công khai khi khách mở lại thiệp. Link có lời ngỏ riêng vẫn ưu tiên lời ngỏ đó. Chỉ nhập thông tin nhận tiền muốn công khai.</p>
-<p id="setup" hidden>Kiểm tra kết nối Supabase. Nếu chưa khởi tạo, chạy <a href="/admin?setup" target="_blank">admin.sql</a> trong <a href="https://supabase.com/dashboard/project/hfubidtuqspvwtuseusu/sql/new" target="_blank">SQL Editor</a> rồi tải lại trang.<br><button id="copy" type="button">Sao chép SQL</button></p>
-<form id="edit"><div id="groups"></div><footer><output role="status">Đang tải…</output><button disabled>Lưu thay đổi</button></footer></form></main><script type="module" src="/admin.js"></script></html>
+<link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/dashboard.css">
+<body>
+<aside>
+<div class="brand"><strong>Ngọc Hà &amp; Tuấn&nbsp;Nghĩa</strong><small>17 · 01 · 2027</small></div>
+<nav aria-label="Quản trị thiệp">
+<a href="#thiep"><svg viewBox="0 0 24 24"><path d="M14 5H4v16h16V11M9 15l1-4L19 2l3 3-9 9z"/></svg>Sửa thiệp</a>
+<a href="#tao-link"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/></svg>Tạo link</a>
+<a href="#khach"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/></svg>Khách mời</a>
+<a href="#hoi-dap"><svg viewBox="0 0 24 24"><path d="M3 4h18v14H9l-6 4zM8 9h8m-8 4h5"/></svg>Hồi đáp</a>
+</nav>
+<div class="tools"><a href="/" target="_blank" rel="noopener">Xem thiệp ↗</a><form method="post" action="/admin"><button name="logout">Đăng xuất</button></form></div>
+</aside>
+<main>
+<section id="thiep">
+<h1>Chỉnh sửa thiệp</h1>
+<p>Thông tin đã lưu sẽ hiển thị công khai khi khách mở lại thiệp. Lời ngỏ riêng trong từng link được ưu tiên.</p>
+<p id="setup" hidden>Chưa kết nối được Supabase. Bạn đang xem nội dung mặc định. Nếu chưa thiết lập, sao chép <a href="/admin?setup" target="_blank">admin.sql</a> vào <a href="https://supabase.com/dashboard/project/hfubidtuqspvwtuseusu/sql/new" target="_blank">SQL Editor</a>, bấm Run rồi tải lại trang.<br><button id="copy" type="button">Sao chép SQL</button></p>
+<form id="edit"><div id="groups"></div><footer><output role="status">Đang tải…</output><button disabled>Lưu thay đổi</button></footer></form>
+</section>
+<section id="tao-link" hidden><h1>Tạo link cá nhân</h1><iframe title="Tạo link cá nhân" data-src="/tao-thiep.html"></iframe></section>
+<section id="khach" hidden><h1>Danh sách khách mời</h1><iframe title="Danh sách khách mời" data-src="/danh-sach.html"></iframe></section>
+<section id="hoi-dap" hidden><h1>Hồi đáp &amp; lời chúc</h1>
+<div class="bar"><span id="info" role="status"></span><button id="reload">Làm mới</button></div>
+<div id="responses"></div>
+<div class="bar"><button id="prev">← Mới hơn</button><span id="page"></span><button id="next">Cũ hơn →</button></div></section>
+</main><script type="module" src="/admin.js?v=2"></script></body></html>

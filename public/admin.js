@@ -1,11 +1,8 @@
-import {groups,validate} from './settings.js'
+import './dashboard.js'
+import {groups,validate,defaults} from './settings.js'
 const form=document.querySelector('#edit'),status=form.querySelector('output'),button=form.querySelector('button')
 let revision,dirty=false
-try{
- const response=await fetch('/admin?content')
- if(!response.ok)throw Error()
- const data=await response.json()
- revision=data.revision
+function render(content,locked=false){
  for(const [name,items] of groups){
   const section=document.createElement('details')
   section.open=!form.querySelector('details')
@@ -22,17 +19,26 @@ try{
    if(typeof type==='number')input.rows=type>300?4:2
    input.maxLength=typeof type==='number'?type:type==='url'?1000:110
    input.required=!!initial&&type!=='url'
-   input.value=data.content[key]
+   input.value=content[key]
+   input.disabled=locked
    input.oninvalid=()=>section.open=true
    row.append(input)
    section.append(row)
   }
   document.querySelector('#groups').append(section)
  }
+}
+try{
+ const response=await fetch('/admin?content')
+ if(!response.ok)throw Error()
+ const data=await response.json()
+ revision=data.revision
+ render(data.content)
  status.value=location.hostname==='localhost'||location.hostname==='127.0.0.1'?'Bản trên máy':'Đã tải nội dung'
  button.disabled=false
 }catch{
- status.value='Chưa tải được nội dung.'
+ render(defaults,true)
+ status.value='Chỉ xem · Chưa kết nối'
  document.querySelector('#setup').hidden=false
  document.querySelector('#copy').onclick=async e=>{
   const button=e.currentTarget

@@ -1,4 +1,4 @@
-import {password} from '../wishes.js'
+import {password,rows} from '../wishes.js'
 import {authorize} from '../auth.js'
 import {validate,defaults} from '../public/settings.js'
 import {readFileSync,writeFileSync,renameSync} from 'node:fs'
@@ -54,6 +54,13 @@ export default async function admin(req,res){
    return state.conflict?json(409,{error:'Có bản mới hơn. Hãy tải lại trang trước khi sửa.'}):json(200,state)
   }
   if(!await authorize(req,res,end,password,'/admin'))return
+  if(query.has('responses')){
+   const page=Number(query.get('responses'))
+   if(!Number.isSafeInteger(page)||page<1||page>100000)return end(400)
+   const [list,online]=await rows((page-1)*50,false)
+   const items=list.slice(0,50).map(({name,party,count,note,time})=>({name,party,count,note,time}))
+   return json(200,{items,online,more:list.length>50})
+  }
   if(query.has('setup')){
    res.setHeader('Content-Type','text/plain; charset=utf-8')
    return end(200,readFileSync(new URL('../admin.sql',import.meta.url),'utf8'))
