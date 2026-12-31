@@ -106,12 +106,13 @@ body section > svg.nh-watermark, #loi-moi > svg.nh-watermark, #cam-on > svg.nh-w
   top:var(--mark-y,50%);
   left:var(--mark-x,50%);
   transform:translate(-50%,-50%);
-  opacity:.105;
+  opacity:.078;
+  filter:blur(clamp(.5px,.09vw,1.25px));
 }
 #welcome-card {--mark-size:min(35vw,490px);--mark-x:20%;--mark-y:62%}
 #dau {--mark-x:33%;--mark-y:47%}
 #lich {--mark-x:70%;--mark-y:39%}
-#le {--mark-y:20%}
+#le {--mark-y:18%}
 #loi-moi {--mark-y:52%;--mark-x:50%}
 #tiec {--mark-x:70%;--mark-y:46%}
 #album {--mark-y:14%;--mark-size:min(52vw,570px)}
@@ -123,7 +124,7 @@ body section > svg.nh-watermark, #loi-moi > svg.nh-watermark, #cam-on > svg.nh-w
   #welcome-card {--mark-x:50%;--mark-y:9%;--mark-size:52vw}
   #dau {--mark-y:26%}
   #lich {--mark-y:67%}
-  #le {--mark-y:19%}
+  #le {--mark-y:21%}
   #tiec {--mark-y:53%}
   #xac-nhan {--mark-y:16%}
   #so-loi-chuc {--mark-y:125px}
