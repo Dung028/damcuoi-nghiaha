@@ -4,6 +4,9 @@ import {readFile} from 'node:fs/promises'
 const hosted=process.env.VERCEL==='1'
 const sessions=new Map(),attempts=new Map()
 const lifetime=8*3600
+const maxAttempts=5,windowMs=15*60*1000
+let checking=0
+const maxConcurrent=2
 const derive=(value,salt)=>new Promise((resolve,reject)=>{
  scrypt(value,Buffer.from(salt,'hex'),32,{N:131072,r:8,p:1,maxmem:192*1024*1024},(err,key)=>err?reject(err):resolve(key))
 })
@@ -23,11 +26,12 @@ export async function authorize(req,res,end,password,path='/loi-chuc',check=fals
   end(status,html.replace('<!--error-->',message?'<p role="alert">'+message+'</p>':''))
   return false
  }
+ res.setHeader('X-Content-Type-Options','nosniff')
  if(req.method==='GET'||check){
   if(hosted&&sid){
    const [nonce,expiry,signature]=sid.split('.')
    if(Number(expiry)>Date.now()&&timingSafeEqual(Buffer.from(signature),Buffer.from(sign(nonce+'.'+expiry))))return true
-  }else if(sessions.get(sid)>Date.now())return true
+  }else if(sessions.get(path+sid)>Date.now())return true
   if(check){end(401);return false}
   return render(200)
  }
@@ -50,24 +54,36 @@ export async function authorize(req,res,end,password,path='/loi-chuc',check=fals
   for await(const part of req){raw+=part;if(raw.length>4096){end(413);return false}}
  }
  const form=new URLSearchParams(raw)
- if(form.has('logout')){sessions.delete(sid);return redirect('')}
- const addr=hosted?req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||req.socket.remoteAddress:req.socket.remoteAddress
+ if(form.has('logout')){sessions.delete(path+sid);return redirect('')}
+ const addr=hosted?(req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket.remoteAddress:req.socket.remoteAddress
+ const now=Date.now()
  let attempt=attempts.get(addr)
- if(!attempt||attempt.until<=Date.now())attempt={count:0,until:Date.now()+60000}
- if(attempt.count>=8)return render(429,'Bạn thử lại sau một phút nhé.')
+ if(!attempt||attempt.until<=now)attempt={count:0,until:now+windowMs}
+ if(attempt.count>=maxAttempts){
+  const wait=Math.max(1,Math.ceil((attempt.until-now)/1000))
+  res.setHeader('Retry-After',String(wait))
+  return render(429,'Đã thử quá nhiều lần. Vui lòng thử lại sau '+Math.ceil(wait/60)+' phút.')
+ }
+ if(checking>=maxConcurrent){
+  res.setHeader('Retry-After','3')
+  return render(429,'Máy chủ đang bận. Vui lòng thử lại sau vài giây.')
+ }
  attempt.count++
  attempts.set(addr,attempt)
  const candidate=form.get('password')||''
- if(!candidate||candidate.length>256||!timingSafeEqual(await derive(candidate,salt),Buffer.from(expected,'hex'))){
-  return render(401,'Mật khẩu chưa đúng. Bạn nhập lại nhé.')
- }
+ checking++
+ try{
+  if(!candidate||candidate.length>256||!timingSafeEqual(await derive(candidate,salt),Buffer.from(expected,'hex'))){
+   return render(401,'Mật khẩu chưa đúng. Bạn nhập lại nhé.')
+  }
+ }finally{checking--}
  attempts.delete(addr)
- sessions.delete(sid)
+ sessions.delete(path+sid)
  const id=randomBytes(32).toString('hex')
  if(hosted){
   const payload=id+'.'+(Date.now()+lifetime*1000)
   return redirect(payload+'.'+sign(payload))
  }
- sessions.set(id,Date.now()+lifetime*1000)
+ sessions.set(path+id,Date.now()+lifetime*1000)
  return redirect(id)
 }
