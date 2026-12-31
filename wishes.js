@@ -18,7 +18,7 @@ if(!hosted&&!password){
  try{await writeFile(path,randomBytes(15).toString('base64url'),{flag:'wx',mode:0o600})}catch(e){if(e.code!=='EEXIST')throw e}
  password=(await readFile(path,'utf8')).trim()
 }
-if(password && password.length<12)throw Error('WISH_PASSWORD must have at least 12 characters')
+if(password && password.length<11)throw Error('WISH_PASSWORD must have at least 11 characters')
 const local=file('phan-hoi.jsonl')
 // Exclude the entire RSVP, including its note, from all guestbook views.
 const removedResponses=new Set(['3123bdbc84fd9565677bb6b219ae4ba8f53e2c66c43b97378030ed94dcc308c9'])
