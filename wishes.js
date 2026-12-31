@@ -20,21 +20,40 @@ if(!hosted&&!password){
 }
 if(password && password.length<12)throw Error('WISH_PASSWORD must have at least 12 characters')
 const local=file('phan-hoi.jsonl')
-// Soft-delete specific notes without removing the guest's attendance response.
-const removedNotes=new Set(['3123bdbc84fd9565677bb6b219ae4ba8f53e2c66c43b97378030ed94dcc308c9'])
-function visibleRow(row){
- if(!row.note)return row
+// Exclude the entire RSVP, including its note, from all guestbook views.
+const removedResponses=new Set(['3123bdbc84fd9565677bb6b219ae4ba8f53e2c66c43b97378030ed94dcc308c9'])
+function keepResponse(row){
+ if(!row.note)return true
  const key=JSON.stringify([Date.parse(row.time),row.name.trim(),row.note.trim()])
- return removedNotes.has(createHash('sha256').update(key).digest('hex'))?{...row,note:''}:row
+ return !removedResponses.has(createHash('sha256').update(key).digest('hex'))
 }
 async function database(payload){
  const response=await fetch(endpoint,{headers:{apikey:key,'x-wish-token':token,'Content-Type':'application/json'},method:'POST',body:JSON.stringify(payload),signal:AbortSignal.timeout(6500),redirect:'error'})
  if(!response.ok)throw Error('Supabase '+response.status)
  const result=await response.json()
- return Array.isArray(result)?result.map(visibleRow):result
+ return result
+}
+// The RPC paginates before filtering. Preserve the 51st lookahead row and
+// translate visible offsets so later pages never repeat a response.
+async function visiblePage(offset){
+ let raw=0,skip=offset
+ const page=[]
+ while(page.length<51){
+  const batch=await database({page_offset:raw})
+  if(!Array.isArray(batch))throw Error('Unable to read guestbook')
+  for(const row of batch){
+   if(!keepResponse(row))continue
+   if(skip){skip--;continue}
+   page.push(row)
+   if(page.length===51)return page
+  }
+  if(batch.length<51)break
+  raw+=batch.length
+ }
+ return page
 }
 async function localRows(){
- try{return (await readFile(local,'utf8')).split(/\r?\n/).filter(Boolean).map(line=>visibleRow(JSON.parse(line)))}
+ try{return (await readFile(local,'utf8')).split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line)).filter(keepResponse)}
  catch(e){if(e.code==='ENOENT')return [];throw e}
 }
 let syncing
@@ -59,14 +78,14 @@ export async function record(row){
 }
 async function rows(offset,archive){
  if(hosted){
-  const list=await database({page_offset:offset})
+  const list=await visiblePage(offset)
   if(!Array.isArray(list))throw Error('Unable to read guestbook')
   return [list,true]
  }
  if(remote&&!archive){
   try{
    await sync()
-   const list=await database({page_offset:offset})
+   const list=await visiblePage(offset)
    if(Array.isArray(list))return [list,true]
   }catch{}
  }
@@ -85,7 +104,7 @@ export async function publicWishes(req,res){
  let next=offset
  try{
   for(let page=0;page<4 && next!==null;page++){
-   const batch=remote?await database({page_offset:next}):hosted?null:(await localRows()).reverse().slice(next,next+51)
+   const batch=remote?await visiblePage(next):hosted?null:(await localRows()).reverse().slice(next,next+51)
    if(!Array.isArray(batch))throw Error('No guestbook')
    for(const row of batch.slice(0,50)){
     next++
