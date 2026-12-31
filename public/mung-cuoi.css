@@ -8,10 +8,10 @@
 .copy-status:not(:empty) {margin-top:10px;font-size:13px}
 #mung-cuoi [hidden]{display:none}
 #mung-cuoi{
-  padding:60px 5% 86px;
+  padding:clamp(54px,6vw,86px) 5%;overflow:hidden;
   text-align:center;
   color:var(--wine);
-  background:linear-gradient(#fce0e6,#fff3ee 55%,#fce0e6);
+  background:var(--blush);
 }
 #mung-cuoi h2{margin:12px auto}
 #mung-cuoi p{font:italic 500 clamp(21px,2vw,27px)/1.45 "Loi Ngo",serif;text-wrap:balance;margin:12px auto 24px}
@@ -44,3 +44,10 @@
 .gift-pair a{color:var(--wine);font-size:14px;border-bottom:1px solid #c99d76;padding-bottom:4px}
 #mung-cuoi details>small{display:block;font-size:13px;text-transform:none;letter-spacing:normal}
 @media(max-width:660px){.gift-pair{grid-template-columns:1fr;max-width:340px}}
+
+#so-loi-chuc[hidden]+#mung-cuoi{background:linear-gradient(#fffaf4,#fce0e6)}
+#mung-cuoi:before{
+  content:"";display:block;width:min(38%,180px);height:1px;margin:0 auto 24px;
+  background:linear-gradient(90deg,transparent,#bf8858,transparent);
+}
+#mung-cuoi h2{margin:0 auto 12px}

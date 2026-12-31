@@ -1,4 +1,5 @@
 (()=>{
+  const book=document.getElementById('so-loi-chuc')
   const list=document.getElementById('wish-list')
   const info=document.getElementById('wish-info')
   const more=document.getElementById('wish-more')
@@ -22,13 +23,15 @@
         list.append(card)
       }
       next=page.next
-      info.textContent=list.children.length?'':next===null?'Bạn có thể gửi lời chúc cho Nghĩa và Hà ở phần trên.':''
+      book.hidden=!list.children.length && next===null
+      info.textContent=''
       more.hidden=next===null
       more.textContent='Xem thêm lời chúc'
       more.onclick=()=>load()
     }catch{
       if(id!==request)return
       info.textContent='Chưa tải được lời chúc.'
+      book.hidden=false
       more.hidden=false
       more.textContent='Thử lại'
       more.onclick=()=>load(reset)
@@ -41,5 +44,5 @@
       if(!request)load(true)
     }
   },{rootMargin:'650px'})
-  observer.observe(document.getElementById('so-loi-chuc'))
+  observer.observe(document.getElementById('xac-nhan'))
 })()

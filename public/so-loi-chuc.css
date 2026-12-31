@@ -1,8 +1,8 @@
 #wish-privacy {font:13px/1.6 "Be Vietnam Pro",sans-serif;text-align:left;color:#714456;margin:10px 0}
 #so-loi-chuc {
-  padding:64px 6% 90px;
+  padding:clamp(46px,6vw,80px) 6%;
   text-align:center;
-  background:linear-gradient(#fff4f2,#fce0e6);
+  background:#fffaf4;
   color:var(--wine);
 }
 #so-loi-chuc h2 {margin:14px 0 30px}
@@ -46,6 +46,14 @@
 #wish-list article {border-radius:26px 6px;padding:20px 18px;background:#fffcf7e6}
 #wish-list article:before {display:block;line-height:1}
 #wish-list strong {margin-top:12px}
-#so-loi-chuc:has(#wish-list:empty) {padding-block:46px 52px;--mark-y:50%;--mark-size:min(78vw,385px)}
-#so-loi-chuc:has(#wish-list:empty) h2 {margin-bottom:12px}
 #wish-info {max-width:25em;text-wrap:balance}
+
+#so-loi-chuc[hidden]{display:none}
+#so-loi-chuc > svg.nh-watermark,
+#mung-cuoi > svg.nh-watermark{
+  left:15%;top:60%;width:min(33vw,420px);opacity:.052;
+}
+#mung-cuoi > svg.nh-watermark{left:85%}
+@media(max-width:800px){
+  #so-loi-chuc > svg.nh-watermark,#mung-cuoi > svg.nh-watermark{display:none}
+}
